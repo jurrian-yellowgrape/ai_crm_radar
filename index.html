@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Dagelijkse radar met AI-tools, platform-updates en CRM-trends voor e-commerce.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>CRM &amp; AI Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dated archive rail on the left (date chips on phone), one daily post per view on the right */
+:root {
+  --bg: #f5f4f8;
+  --surface: #ffffff;
+  --fg: #1d1a24;
+  --muted: #625c6e;
+  --line: #e2dfe9;
+  --accent: #5b2a86;
+  --accent-soft: #efe7f6;
+  --highlight: #f2c400;
+  --ai: #5b2a86;    --ai-bg: #efe7f6;
+  --plat: #0f6b70;  --plat-bg: #e1f1f1;
+  --trend: #8a5300; --trend-bg: #f8edda;
+  --act: #2f6b1f;   --act-bg: #e5f1df;
+  --tech: #1f4fa3;  --tech-bg: #e3ebf8;
+  --tool: #8a2f4f;  --tool-bg: #f6e4ea;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15131b; --surface: #1e1b26; --fg: #ece9f2; --muted: #a49db2; --line: #2f2a3a;
+    --accent: #c9a6ef; --accent-soft: #2c2338; --highlight: #f2c400;
+    --ai: #c9a6ef; --ai-bg: #2c2338; --plat: #7fd0d4; --plat-bg: #16302f;
+    --trend: #f0bf6a; --trend-bg: #33270f; --act: #9fd68a; --act-bg: #1d2e17;
+    --tech: #93b6f2; --tech-bg: #1a2640; --tool: #eda3bd; --tool-bg: #361d27;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15131b; --surface: #1e1b26; --fg: #ece9f2; --muted: #a49db2; --line: #2f2a3a;
+  --accent: #c9a6ef; --accent-soft: #2c2338; --highlight: #f2c400;
+  --ai: #c9a6ef; --ai-bg: #2c2338; --plat: #7fd0d4; --plat-bg: #16302f;
+  --trend: #f0bf6a; --trend-bg: #33270f; --act: #9fd68a; --act-bg: #1d2e17;
+  --tech: #93b6f2; --tech-bg: #1a2640; --tool: #eda3bd; --tool-bg: #361d27;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; }
+
+.masthead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 14px; }
+.scope { width: 44px; height: 44px; flex: none; }
+.scope circle, .scope line { fill: none; stroke: var(--accent); }
+.scope .sweep { fill: var(--accent); opacity: .18; transform-origin: 22px 22px; animation: sweep 6s linear infinite; }
+.scope .blip { fill: var(--highlight); stroke: none; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .scope .sweep { animation: none; } }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); line-height: 1.05; margin: 0; letter-spacing: -0.01em; }
+.tagline { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+.status { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; margin-top: 28px; }
+
+.rail h2 { font-family: var(--font-mono); font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; }
+.archive { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); }
+.archive button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; padding: 8px 12px 8px 14px; margin-left: -1px; border-left: 2px solid transparent; }
+.archive button:hover { background: var(--accent-soft); }
+.archive button[aria-current="true"] { border-left-color: var(--accent); background: var(--accent-soft); }
+.archive .d { display: block; font-family: var(--font-mono); font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.archive .t { display: block; font-size: .9rem; font-weight: 500; line-height: 1.35; margin-top: 2px; }
+.archive .kind { font-family: var(--font-mono); font-size: .68rem; color: var(--accent); margin-left: 6px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.chip { all: unset; cursor: pointer; font-size: .82rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+article { min-width: 0; }
+.post-head .meta { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.post-head h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.12; margin: 8px 0 0; text-wrap: balance; max-width: 30ch; }
+.tldr { margin: 22px 0 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; max-width: 70ch; }
+.tldr .lbl { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 6px; }
+.tldr p { margin: 0; }
+
+.section { margin-top: 36px; }
+.section > h3 { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: .78rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 14px; color: var(--muted); }
+.section > h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.pill { font-family: var(--font-mono); font-size: .7rem; padding: 2px 8px; border-radius: 4px; letter-spacing: .04em; }
+.s-ai .pill { color: var(--ai); background: var(--ai-bg); }
+.s-plat .pill { color: var(--plat); background: var(--plat-bg); }
+.s-trend .pill { color: var(--trend); background: var(--trend-bg); }
+.s-act .pill { color: var(--act); background: var(--act-bg); }
+.s-tech .pill { color: var(--tech); background: var(--tech-bg); }
+.s-tool .pill { color: var(--tool); background: var(--tool-bg); }
+.item .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.item .tag { font-family: var(--font-mono); font-size: .7rem; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+
+.item { padding: 18px 0; border-top: 1px solid var(--line); max-width: 70ch; }
+.section .item:first-of-type { border-top: 0; padding-top: 4px; }
+.item h4 { font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; line-height: 1.25; margin: 0 0 6px; }
+.item p { margin: 0 0 10px; }
+.feature .item h4 { font-size: 1.45rem; }
+.verdict { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 12px 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; }
+.verdict dt { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); padding-top: 2px; }
+.verdict dd { margin: 0; }
+.prompt { position: relative; margin: 12px 0; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; font-size: .92rem; }
+.prompt .lbl { font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.prompt button { all: unset; cursor: pointer; font-family: var(--font-mono); font-size: .72rem; color: var(--accent); text-transform: none; letter-spacing: 0; }
+.prompt p { margin: 0; white-space: pre-wrap; }
+.sources { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; }
+.sources::before { content: "Bron"; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); padding-top: 2px; }
+
+.empty { max-width: 60ch; padding: 32px 0; color: var(--muted); }
+.empty h2 { font-family: var(--font-display); color: var(--fg); font-size: 1.4rem; margin: 0 0 8px; }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .rail h2 { margin-bottom: 8px; }
+  .archive { flex-direction: row; overflow-x: auto; border-left: 0; gap: 8px; padding-bottom: 6px; }
+  .archive li { flex: none; }
+  .archive button { width: auto; border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: 6px 10px; }
+  .archive button[aria-current="true"] { border-color: var(--accent); }
+  .archive .t { display: none; }
+  .verdict { grid-template-columns: minmax(0, 1fr); }
+  .verdict dd { margin-bottom: 6px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">
+      <svg class="scope" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="20" stroke-width="1.5"/>
+        <circle cx="22" cy="22" r="12" stroke-width="1" opacity=".5"/>
+        <line x1="22" y1="2" x2="22" y2="42" stroke-width="1" opacity=".35"/>
+        <line x1="2" y1="22" x2="42" y2="22" stroke-width="1" opacity=".35"/>
+        <path class="sweep" d="M22 22 L22 2 A20 20 0 0 1 39.3 12 Z"/>
+        <circle class="blip" cx="30" cy="13" r="2.4"/>
+      </svg>
+      <div>
+        <h1>CRM &amp; AI Radar</h1>
+        <p class="tagline">Dagelijks wat er verandert in AI, e-mail en marketing automation voor e-commerce. Gecheckt, zonder hype.</p>
+      </div>
+    </div>
+    <div class="status" id="status">Laden…</div>
+  </header>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Archief">
+      <h2>Archief</h2>
+      <ul class="archive" id="archive"></ul>
+    </nav>
+    <main>
+      <article id="post">
+        <div class="empty">
+          <h2>De radar wordt geladen</h2>
+          <p>Hier verschijnt elke werkdag rond 7:00 een nieuwe editie: AI-tools, platform-updates van Klaviyo, Bloomreach, Spotler, Deployteq en Copernica, en trends in deliverability en privacy.</p>
+        </div>
+      </article>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  const SECTIONS = [
+    { key: "feature", label: "AI-tool van de dag", cls: "s-ai feature" },
+    { key: "technique", label: "AI-techniek", cls: "s-tech" },
+    { key: "ai", label: "AI-tools en features", cls: "s-ai" },
+    { key: "tools", label: "Andere software", cls: "s-tool" },
+    { key: "platform", label: "Platform-updates", cls: "s-plat" },
+    { key: "trend", label: "Trends en signalen", cls: "s-trend" },
+    { key: "action", label: "Actiepunt", cls: "s-act" }
+  ];
+  const PILL = { feature: "AI", technique: "Techniek", ai: "AI", tools: "Software", platform: "Platform", trend: "Trend", action: "Doen" };
+  const VERDICT_LABELS = [["relevance","Relevantie"],["integration","Integratie"],["gdpr","AVG / EU"],["maturity","Volwassenheid"],["price","Prijs"],["impact","Impact"]];
+
+  const $archive = document.getElementById("archive");
+  const $post = document.getElementById("post");
+  const $status = document.getElementById("status");
+  let posts = [];
+  let current = null;
+  let filter = "all";
+
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = String(text); return n; };
+  const str = (v) => (typeof v === "string" ? v : "");
+  const safeUrl = (u) => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch (e) { return null; } };
+  const fmtDate = (iso) => {
+    const d = new Date(iso + "T12:00:00");
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  };
+
+  function renderArchive() {
+    $archive.replaceChildren();
+    posts.forEach((p) => {
+      const li = el("li");
+      const b = el("button");
+      b.type = "button";
+      b.setAttribute("aria-current", p.id === current ? "true" : "false");
+      const d = el("span", "d", fmtDate(p.id));
+      if (p.data.kind === "week") d.appendChild(el("span", "kind", "week"));
+      b.append(d, el("span", "t", str(p.data.title)));
+      b.addEventListener("click", () => { select(p.id); try { history.replaceState(null, "", "#" + p.id); } catch (e) {} });
+      li.appendChild(b);
+      $archive.appendChild(li);
+    });
+  }
+
+  function renderItem(it) {
+    const wrap = el("div", "item");
+    const tagList = (Array.isArray(it.tags) ? it.tags.map(str).filter(Boolean) : []).slice(0, 4);
+    if (it.evergreen === true) tagList.unshift("Altijd bruikbaar");
+    if (tagList.length) {
+      const tags = el("div", "tags");
+      tagList.forEach((t) => tags.appendChild(el("span", "tag", t)));
+      wrap.appendChild(tags);
+    }
+    if (str(it.title)) wrap.appendChild(el("h4", null, it.title));
+    str(it.body).split(/\n{2,}/).filter(Boolean).forEach((para) => wrap.appendChild(el("p", null, para)));
+    if (str(it.prompt)) {
+      const box = el("div", "prompt");
+      const lbl = el("div", "lbl"); lbl.appendChild(el("span", null, "Voorbeeldprompt"));
+      const copy = el("button", null, "Kopieer"); copy.type = "button";
+      const text = el("p", null, it.prompt);
+      copy.addEventListener("click", () => {
+        const done = () => { copy.textContent = "Gekopieerd"; setTimeout(() => (copy.textContent = "Kopieer"), 1600); };
+        const fallback = () => { const r = document.createRange(); r.selectNodeContents(text); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = "Geselecteerd, kopieer met ⌘C"; };
+        try { navigator.clipboard.writeText(it.prompt).then(done, fallback); } catch (e) { fallback(); }
+      });
+      lbl.appendChild(copy); box.append(lbl, text); wrap.appendChild(box);
+    }
+    if (it.verdict && typeof it.verdict === "object") {
+      const dl = el("dl", "verdict");
+      VERDICT_LABELS.forEach(([k, label]) => { if (str(it.verdict[k])) { dl.append(el("dt", null, label), el("dd", null, it.verdict[k])); } });
+      if (dl.children.length) wrap.appendChild(dl);
+    }
+    const links = Array.isArray(it.sources) ? it.sources : [];
+    const valid = links.map((s) => ({ label: str(s && s.label) || "link", url: safeUrl(s && s.url) })).filter((s) => s.url);
+    if (valid.length) {
+      const src = el("div", "sources");
+      valid.forEach((s) => { const a = el("a", null, s.label); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; src.appendChild(a); });
+      wrap.appendChild(src);
+    }
+    return wrap;
+  }
+
+  function renderPost() {
+    const p = posts.find((x) => x.id === current);
+    $post.replaceChildren();
+    if (!p) return;
+    const d = p.data;
+    const head = el("header", "post-head");
+    const meta = el("div", "meta");
+    meta.appendChild(el("span", null, fmtDate(p.id)));
+    if (d.week) meta.appendChild(el("span", null, "Week " + d.week));
+    meta.appendChild(el("span", null, d.kind === "week" ? "Weekoverzicht" : "Dagelijkse editie"));
+    head.append(meta, el("h2", null, str(d.title)));
+    $post.appendChild(head);
+
+    if (str(d.tldr)) {
+      const t = el("div", "tldr"); t.append(el("span", "lbl", "TL;DR"), el("p", null, d.tldr)); $post.appendChild(t);
+    }
+
+    const items = Array.isArray(d.items) ? d.items : [];
+    const present = SECTIONS.filter((s) => items.some((i) => i && i.section === s.key));
+    if (present.length > 1) {
+      const f = el("div", "filters");
+      [{ key: "all", label: "Alles" }].concat(present).forEach((s) => {
+        const c = el("button", "chip", s.label); c.type = "button";
+        c.setAttribute("aria-pressed", filter === s.key ? "true" : "false");
+        c.addEventListener("click", () => { filter = s.key; renderPost(); });
+        f.appendChild(c);
+      });
+      $post.appendChild(f);
+    }
+
+    SECTIONS.forEach((s) => {
+      if (filter !== "all" && filter !== s.key) return;
+      const list = items.filter((i) => i && i.section === s.key);
+      if (!list.length) return;
+      const sec = el("section", "section " + s.cls);
+      const h = el("h3"); h.append(el("span", "pill", PILL[s.key]), el("span", null, s.label));
+      sec.appendChild(h);
+      list.forEach((it) => sec.appendChild(renderItem(it)));
+      $post.appendChild(sec);
+    });
+
+    if (Array.isArray(d.quiet) && d.quiet.length && filter === "all") {
+      const sec = el("section", "section s-plat");
+      const h = el("h3"); h.append(el("span", "pill", "Stil"), el("span", null, "Niets nieuws"));
+      sec.appendChild(h);
+      const it = el("div", "item"); it.appendChild(el("p", null, d.quiet.map(str).filter(Boolean).join(" · ")));
+      sec.appendChild(it); $post.appendChild(sec);
+    }
+  }
+
+  function select(id) { current = id; filter = "all"; renderArchive(); renderPost(); window.scrollTo({ top: 0 }); }
+
+  function showEmpty(title, text) {
+    $post.replaceChildren();
+    const box = el("div", "empty"); box.append(el("h2", null, title), el("p", null, text)); $post.appendChild(box);
+  }
+
+  (async () => {
+    try {
+      const res = await fetch("posts.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      posts = (Array.isArray(data) ? data : []).filter((p) => p && typeof p.id === "string" && p.data).sort((a, b) => (a.id < b.id ? 1 : -1));
+    } catch (e) {
+      $status.textContent = "Fout bij laden";
+      showEmpty("De edities konden niet worden geladen", "Ververs de pagina over een minuut. Blijft dit gebeuren, controleer dan of posts.json in de repository staat.");
+      return;
+    }
+    if (!posts.length) { $status.textContent = "Nog geen edities"; showEmpty("Nog geen edities", "De eerste editie verschijnt op de volgende werkdag rond 7:00."); return; }
+    $status.textContent = "Laatst bijgewerkt " + fmtDate(posts[0].id);
+    const hash = (location.hash || "").slice(1);
+    current = posts.some((p) => p.id === hash) ? hash : posts[0].id;
+    renderArchive(); renderPost();
+  })();
+})();
+</script>
+</body>
+</html>
