@@ -1,6 +1,5 @@
 [
  {
-  "id": "2026-12-09",
   "data": {
    "date": "2026-12-09",
    "items": [
@@ -26,12 +25,16 @@
      "title": "Kerst- en januaribeelden maken met Nano Banana 3 in Gemini"
     },
     {
-     "body": "Volgens pbxscience (8 december) krijgt elke ChatGPT Dot, de altijd-aan-agent, een eigen adres op OpenAI's domein, voor persoonlijke accounts op @dotmail.com. Je kunt taken mailen of de Dot in cc zetten, en het adres kan zich aanmelden voor nieuwsbrieven. Uitrol eerst voor Pro en Business, Enterprise in preview, Plus later. De aankondiging van OpenAI zelf hebben we niet gelezen, dus details zijn onbevestigd.\n\nVoor jou betekent het: er kunnen inschrijvingen binnenkomen die door een agent gelezen worden in plaats van door een mens. Maak in je ESP alvast een segment op het e-maildomein dotmail.com, zodat je die groep apart kunt volgen in opens, kliks en conversie.",
+     "body": "OpenAI rolt sinds 8 december Dotmail uit: elke Dot, de altijd-aan-agent in ChatGPT, kan één vast adres krijgen. Persoonlijk is dat naam@dotmail.com, voor werkruimtes naam@bedrijf.dotmail.com. Eerst voor Pro, Business en Enterprise; Plus volgt later. Alleen de eigenaar kan taken mailen, vanaf het adres van het ChatGPT-account, en een Dot kan zelf geen nieuw gesprek met een ander starten. Of een Dot zich ook op nieuwsbrieven kan inschrijven, zegt OpenAI niet; dat is onbevestigd.\n\nVoor jou betekent het: er kunnen inschrijvingen en doorgestuurde mails op agent-adressen binnenkomen die geen mens leest. Maak in je ESP een segment op e-maildomein bevat 'dotmail.com', zodat je die groep apart volgt in opens, kliks en conversie, en ze niet je engagementcijfers vertroebelen.",
      "section": "ai",
      "sources": [
       {
-       "label": "pbxscience: OpenAI gives ChatGPT Dots their own email addresses",
-       "url": "https://pbxscience.com/openai-gives-chatgpt-dots-their-own-email-addresses-with-dotmail-starting-with-pro-and-business"
+       "label": "Neowin: ChatGPT Dots krijgen eigen e-mailadres",
+       "url": "https://www.neowin.net/news/openais-always-on-chatgpt-dots-now-get-their-own-email-addresses/"
+      },
+      {
+       "label": "Digital Trends: ChatGPT Dots finally get their own inbox",
+       "url": "https://www.digitaltrends.com/computing/chatgpt-dots-finally-get-their-own-inbox-so-yours-can-stay-private/"
       }
      ],
      "tags": [
@@ -39,10 +42,10 @@
       "Agents",
       "Lijstkwaliteit"
      ],
-     "title": "ChatGPT-agents krijgen een eigen mailadres en kunnen zich inschrijven",
+     "title": "ChatGPT-agents krijgen een eigen @dotmail.com-adres",
      "verdict": {
       "impact": "Klein en meetbaar; één segment kost vijf minuten",
-      "maturity": "Net gestart, alleen Pro en Business",
+      "maturity": "Net gestart, Pro, Business en Enterprise",
       "relevance": "Laag nu, interessant voor lijstkwaliteit en metrics"
      }
     },
@@ -98,12 +101,12 @@
     "Braze publiceerde op 8 december kwartaalcijfers; het persbericht konden we niet lezen, dus geen inhoud."
    ],
    "title": "Gemini maakt productbeelden laag voor laag bewerkbaar",
-   "tldr": "Google bracht gisteren Nano Banana 3 uit in Gemini: objecten los bewerken, transparante achtergronden en vaste huisstijlen, ook voor gratis gebruikers. Verder synchroniseert Klaviyo Shopify-afmeldingen nu direct en krijgen ChatGPT-agents een eigen mailadres dat zich op nieuwsbrieven kan inschrijven.",
+   "tldr": "Google bracht gisteren Nano Banana 3 uit in Gemini: objecten los bewerken, transparante achtergronden en vaste huisstijlen, ook voor gratis gebruikers. Verder synchroniseert Klaviyo Shopify-afmeldingen nu direct en krijgen ChatGPT-agents een eigen @dotmail.com-adres.",
    "week": 50
-  }
+  },
+  "id": "2026-12-09"
  },
  {
-  "id": "2026-12-08",
   "data": {
    "date": "2026-12-08",
    "items": [
@@ -220,10 +223,10 @@
    "title": "HubSpot verschuift CRM-werk naar Claude en ChatGPT",
    "tldr": "Rustige dag. HubSpot zegt het grootste deel van zijn ontwikkelcapaciteit weg te halen bij de eigen interface, omdat klanten via Claude en ChatGPT werken. Verder: een QA-skill in Claude voor je e-mail-HTML en Bird als WhatsApp-kanaal naast je ESP.",
    "week": 50
-  }
+  },
+  "id": "2026-12-08"
  },
  {
-  "id": "2026-12-07",
   "data": {
    "date": "2026-12-07",
    "items": [
@@ -408,10 +411,10 @@
    "title": "Custom GPTs stoppen donderdag: nu migreren",
    "tldr": "Op 11 december verdwijnen custom GPTs; wat je niet naar een plugin of Project overzet, ben je kwijt. Claude kreeg deze week admincontroles die bepalen welke klantdata het mag lezen, en Klaviyo maakte gradual sending flexibeler, handig voor de drukke decemberweken. Verder: Postmaster Tools als gratis deliverabilitycheck en een few-shot-techniek voor je kerst- en januaricopy.",
    "week": 50
-  }
+  },
+  "id": "2026-12-07"
  },
  {
-  "id": "2026-12-04",
   "data": {
    "date": "2026-12-04",
    "items": [
@@ -535,10 +538,10 @@
    "title": "Bloomreach-agent krijgt eigen skills, standaard aan",
    "tldr": "Bloomreach rolt tot 7 december custom skills uit voor de Marketing agent, en die staan standaard aan: wijs nu een eigenaar aan. Verder koopt Zeta Global CDP Tealium, en je bouwt je wekelijkse rapport als herbruikbare skill in Copilot voor Excel.",
    "week": 49
-  }
+  },
+  "id": "2026-12-04"
  },
  {
-  "id": "2026-12-03",
   "data": {
    "date": "2026-12-03",
    "items": [
@@ -635,10 +638,10 @@
    "title": "Gemini-Gems verdwijnen: bouw je copy-QA als skill",
    "tldr": "Persoonlijke Gemini-Gems verdwijnen op 17 december, dus dit is het moment om je vaste QA-assistent als skill opnieuw op te zetten. Verder: Klaviyo's eigen BFCM-cijfers over Composer, kritisch gelezen, en Email on Acid dat Mailgun Inspect wordt.",
    "week": 49
-  }
+  },
+  "id": "2026-12-03"
  },
  {
-  "id": "2026-12-02",
   "data": {
    "date": "2026-12-02",
    "items": [
@@ -732,10 +735,10 @@
    "title": "Cyber Monday: AI-verkeer converteert 72% beter",
    "tldr": "Adobe meldt een record-Cyber Monday met 91% meer AI-verkeer, dat ook nog eens veel beter converteert. Verder: Claude zet vanaf 9 december de nieuwe Projects aan voor Team-accounts, en een ChatGPT-Project dat je sunset-flow doorlicht voordat januari begint.",
    "week": 49
-  }
+  },
+  "id": "2026-12-02"
  },
  {
-  "id": "2026-12-01",
   "data": {
    "date": "2026-12-01",
    "items": [
@@ -852,10 +855,10 @@
    "title": "GPT-5 verdwijnt 11 december uit de OpenAI-API",
    "tldr": "Draaien je n8n-, Make- of Zapier-flows op GPT-5 of o3 via de API? Dan stoppen ze over tien dagen. Verder: sms groeide op Cyber Sunday veel harder dan e-mail, en een AI-check voor je BFCM-A/B-tests.",
    "week": 49
-  }
+  },
+  "id": "2026-12-01"
  },
  {
-  "id": "2026-11-30",
   "data": {
    "date": "2026-11-30",
    "items": [
@@ -1005,10 +1008,10 @@
    "title": "Na BFCM: AI-verkeer verdubbeld, Claude naar EU-grens",
    "tldr": "AI-assistenten stuurden op Black Friday twee keer zoveel bezoekers naar Amerikaanse webshops als vorig jaar, en die bezoekers kochten vaker. Microsoft haalt Claude in Copilot binnen de EU Data Boundary, wat voor bureaus met Microsoft 365 een admin-beslissing vraagt. Verder: Adobe maakt van een mockup een e-mailtemplate, Klaviyo bouwt Composer uit en Hightouch in de spotlight voor wie data uit een warehouse naar de ESP wil krijgen.",
    "week": 49
-  }
+  },
+  "id": "2026-11-30"
  },
  {
-  "id": "2026-11-27",
   "data": {
    "date": "2026-11-27",
    "items": [
@@ -1132,10 +1135,10 @@
    "title": "AI-agents moeten via MCP naar Google Workspace",
    "tldr": "Google verplicht AI-agents vanaf 1 februari 2027 om Gmail, Drive en Sheets via de eigen MCP-servers te benaderen, met strengere dataregels. Check welke AI-koppelingen jij op Google-data hebt draaien; gewone Zaps en n8n-flows zonder AI blijven buiten schot.",
    "week": 48
-  }
+  },
+  "id": "2026-11-27"
  },
  {
-  "id": "2026-11-26",
   "data": {
    "date": "2026-11-26",
    "items": [
@@ -1238,10 +1241,10 @@
    "title": "BFCM-export pseudonimiseren vóór je hem aan AI geeft",
    "tldr": "Rustige Thanksgiving-dag met weinig CRM-nieuws. Daarom vandaag een werkwijze om BFCM-exports veilig door AI te laten analyseren, Parcel als HTML-editor naast je ESP, en Perplexity dat agents in teams laat werken.",
    "week": 48
-  }
+  },
+  "id": "2026-11-26"
  },
  {
-  "id": "2026-11-25",
   "data": {
    "date": "2026-11-25",
    "items": [
@@ -1357,10 +1360,10 @@
    "title": "Claude haalt en zet bestanden in gekoppelde apps",
    "tldr": "Claude kan sinds gisteren (beta) bestanden ophalen uit en wegzetten in gekoppelde apps, handig voor je BFCM-evaluatie. Verder: Attentive opent campagnes en segmenten via MCP in Snowflake, en AI-agents kopen steeds vaker zelf in webshops.",
    "week": 48
-  }
+  },
+  "id": "2026-11-25"
  },
  {
-  "id": "2026-11-24",
   "data": {
    "date": "2026-11-24",
    "items": [
@@ -1443,10 +1446,10 @@
    "title": "Overleeft je aanbieding de AI-samenvatting in de inbox?",
    "tldr": "Rustige dag. Stensul lanceert een QA-check die kijkt of AI in Gmail en Apple Mail je aanbieding nog vindt. Dat kun je vóór Cyber Monday zelf ook testen, met ChatGPT en de Promotions-annotaties van Gmail.",
    "week": 48
-  }
+  },
+  "id": "2026-11-24"
  },
  {
-  "id": "2026-11-23",
   "data": {
    "date": "2026-11-23",
    "items": [
@@ -1578,10 +1581,10 @@
    "title": "Na BFCM: reviews verzamelen en rapporteren in Excel",
    "tldr": "De week werd gedomineerd door de verkoop van Mailchimp aan Bending Spoons (zie vrijdag); verder vooral kleine releases. Klaviyo's Customer Agent kan nu reviews en retouren uit Judge.me, Loox en parcelLab gebruiken. De rest van deze editie is praktisch voor de week na Black Friday: je BFCM-rapport bouwen met Agent Mode in Excel, en reviewuitnodigingen goed zetten nu shoppers vóór aankoop vaker reviews checken.",
    "week": 48
-  }
+  },
+  "id": "2026-11-23"
  },
  {
-  "id": "2026-11-20",
   "data": {
    "date": "2026-11-20",
    "items": [
@@ -1719,10 +1722,10 @@
    "title": "Mailchimp verkocht aan Bending Spoons",
    "tldr": "Intuit verkoopt Mailchimp voor 3,68 miljard dollar aan Bending Spoons; voor klanten verandert er tot begin 2027 niets, maar het is tijd om een exitplan klaar te hebben. Verder: GPT-6.2 in ChatGPT, Klaviyo Composer beheert custom objects en een Gemini Notebook als geheugen voor je BFCM-evaluatie.",
    "week": 47
-  }
+  },
+  "id": "2026-11-20"
  },
  {
-  "id": "2026-11-19",
   "data": {
    "date": "2026-11-19",
    "items": [
@@ -1838,10 +1841,10 @@
    "title": "BFCM-cijfers elke ochtend bewaakt door Claude",
    "tldr": "Rustige releasedag: de bruikbaarste winst zit in een geplande Claude-taak die je BFCM-campagnes elke ochtend nakijkt. Verder: ChatGPT Wallet laat agents via de gewone checkout kopen (nog alleen VS) en Gemini bewaart chats langer.",
    "week": 47
-  }
+  },
+  "id": "2026-11-19"
  },
  {
-  "id": "2026-11-18",
   "data": {
    "date": "2026-11-18",
    "items": [
@@ -1962,10 +1965,10 @@
    "title": "Bloomreach koopt AthenaHQ voor zichtbaarheid in AI-antwoorden",
    "tldr": "Bloomreach neemt AthenaHQ over, een tool die meet en stuurt of je merk in ChatGPT- en Claude-antwoorden opduikt. Verder: een QA-rubric voor je BFCM-mails, Email on Acid heet nu Mailgun Inspect, en Klaviyo koppelt Composer aan Yotpo, Attentive en Postscript.",
    "week": 47
-  }
+  },
+  "id": "2026-11-18"
  },
  {
-  "id": "2026-11-17",
   "data": {
    "date": "2026-11-17",
    "items": [
@@ -2060,10 +2063,10 @@
    "title": "Brevo-campagnes analyseren en klaarzetten vanuit ChatGPT",
    "tldr": "Rustige dag: geen nieuwe releases bij de klantplatforms. Wel nog niet besproken: Brevo werkt sinds 9 november als plugin in ChatGPT, en met een Perplexity-automation houd je de BFCM-mails van concurrenten bij.",
    "week": 47
-  }
+  },
+  "id": "2026-11-17"
  },
  {
-  "id": "2026-11-16",
   "data": {
    "date": "2026-11-16",
    "items": [
@@ -2196,10 +2199,10 @@
    "title": "LoyaltyLion zet een AI-agent op je loyaltyprogramma",
    "tldr": "Rustige week bij de meeste klantplatforms, behalve Klaviyo, dat een stapel BFCM-relevante updates uitrolde. LoyaltyLion kwam met een AI-agent, een MCP-koppeling en tijdgebonden 'Drops', en Claude kan sinds 12 november meedoen in Google Meet-calls. Verder: een custom GPT die je onderwerpregels test tegen je eigen best presterende mails.",
    "week": 47
-  }
+  },
+  "id": "2026-11-16"
  },
  {
-  "id": "2026-11-13",
   "data": {
    "date": "2026-11-13",
    "items": [
@@ -2351,10 +2354,10 @@
    "title": "Kortingsgevoeligheid wordt een segment, maar niet in EU",
    "tldr": "Klaviyo deelt klanten nu in op kortingsgevoeligheid, handig voor BFCM, maar accounts in het EU-datacenter doen niet mee. Verder: Excel's Copilot schoont exportbestanden voor je op, en RudderStack bouwt doelgroepen vanuit je datawarehouse met een agent.",
    "week": 46
-  }
+  },
+  "id": "2026-11-13"
  },
  {
-  "id": "2026-11-12",
   "data": {
    "date": "2026-11-12",
    "items": [
@@ -2464,10 +2467,10 @@
    "title": "Gemini-skills: je briefingregels herbruikbaar in Gmail",
    "tldr": "Google zet skills live in Gmail, Docs en Drive. Daarmee leg je je vaste CRM-werk één keer vast als instructie. Verder: inbox-placement testen vóór BFCM met GlockApps, en een handvol Klaviyo-updates van 10 november.",
    "week": 46
-  }
+  },
+  "id": "2026-11-12"
  },
  {
-  "id": "2026-11-11",
   "data": {
    "date": "2026-11-11",
    "items": [
@@ -2565,10 +2568,10 @@
    "title": "Claude Sheets: gedeelde spreadsheets waarin AI meewerkt",
    "tldr": "Anthropic lanceerde op 10 november Claude Sheets (bèta): een gedeelde spreadsheet waarin Claude formules bouwt en cellen invult, handig als BFCM-audittracker. Verder: Stripo koppelt externe datafeeds aan Smart Elements en Klaviyo personaliseert sms-teksten in flows met AI.",
    "week": 46
-  }
+  },
+  "id": "2026-11-11"
  },
  {
-  "id": "2026-11-10",
   "data": {
    "date": "2026-11-10",
    "items": [
@@ -2608,10 +2611,10 @@
    "title": "Stille dag: geen nieuwe CRM-releases",
    "tldr": "Sinds de editie van gisteren zijn er geen nieuwe releases bij Klaviyo, Bloomreach, Copernica, Spotler of Omnisend. Wel nuttig: op 12 november houdt Klaviyo een online sessie waarin klanten laten zien hoe ze Composer gebruiken.",
    "week": 46
-  }
+  },
+  "id": "2026-11-10"
  },
  {
-  "id": "2026-11-09",
   "data": {
    "date": "2026-11-09",
    "items": [
@@ -2724,10 +2727,10 @@
    "title": "Klaviyo Composer bouwt nu ook je sign-upformulieren",
    "tldr": "Klaviyo schoof deze week bijna dagelijks Composer-updates door: A/B-tests, Shopify-wijzigingen, Asana-briefs en sinds 6 november ook formulieren. Daarnaast twee niet-AI-updates die je BFCM-werk direct makkelijker maken: previewlinks zonder login en flowblokken tonen of verbergen op basis van eventdata. Bij Bloomreach, Spotler en Deployteq geen productnieuws, en op deliverability en privacywetgeving was het stil.",
    "week": 46
-  }
+  },
+  "id": "2026-11-09"
  },
  {
-  "id": "2026-11-06",
   "data": {
    "date": "2026-11-06",
    "items": [
@@ -2799,10 +2802,10 @@
    "title": "Copernica bouwt selecties nu uit gewone taal",
    "tldr": "Copernica heeft in Marketing Suite een AI-agent die een selectie in gewone taal omzet in voorwaarden, en die Smarty-expressies voor virtuele velden schrijft. Het is al van 1 november, maar we misten het eerder. De rest van de afgelopen 24 uur was rustig voor CRM.",
    "week": 45
-  }
+  },
+  "id": "2026-11-06"
  },
  {
-  "id": "2026-11-05",
   "data": {
    "date": "2026-11-05",
    "items": [
@@ -2880,10 +2883,10 @@
    "title": "Klaviyo Composer zet nu zelf A/B-tests op",
    "tldr": "Composer bouwt sinds gisteren A/B-tests voor e-mail en SMS mee met de campagne. Klaviyo groeide in Q3 met 25% en noemt geen nieuwe producten buiten wat al bekend was.",
    "week": 45
-  }
+  },
+  "id": "2026-11-05"
  },
  {
-  "id": "2026-11-04",
   "data": {
    "date": "2026-11-04",
    "items": [
@@ -2970,10 +2973,10 @@
    "title": "Klaviyo laat klanten open-tracking zelf weigeren",
    "tldr": "Klaviyo heeft een blok voor tracking-toestemming op voorkeurspagina's, per regio in te stellen. Handig voor klanten die naar Italië mailen, maar stel het zorgvuldig in: een vinkje dat uit staat telt als weigering.",
    "week": 45
-  }
+  },
+  "id": "2026-11-04"
  },
  {
-  "id": "2026-11-03",
   "data": {
    "date": "2026-11-03",
    "items": [
@@ -3008,10 +3011,10 @@
    "title": "Klaviyo-push gaat nu alleen naar actiefste toestel",
    "tldr": "Rustige 24 uur. Klaviyo heeft een schakelaar in campagnes en flows die push alleen naar het meest gebruikte toestel van een klant stuurt, handig tegen dubbele meldingen tijdens BFCM.",
    "week": 45
-  }
+  },
+  "id": "2026-11-03"
  },
  {
-  "id": "2026-11-02",
   "data": {
    "date": "2026-11-02",
    "items": [
@@ -3144,10 +3147,10 @@
    "title": "Klaviyo Composer maakt nu deelbare rapporten",
    "tldr": "Klaviyo had een drukke week: Composer bouwt nu rapporten en dashboards met een eigen pagina, de Customer Agent raadt producten aan op WooCommerce en Magento, en er kwamen vertaalde consentpagina's, een kanaaloverstijgende export en Location Hub bij. Braze laat zien waar AI in CRM heen gaat: een agent die campagnes vóór verzending controleert. Dat bouw je met Claude zelf na, precies op tijd voor BFCM.",
    "week": 45
-  }
+  },
+  "id": "2026-11-02"
  },
  {
-  "id": "2026-10-30",
   "data": {
    "date": "2026-10-30",
    "items": [
@@ -3214,10 +3217,10 @@
    "title": "Klaviyo voorspelt nu ook WhatsApp als voorkeurskanaal",
    "tldr": "Klaviyo's channel affinity rangschikt nu ook WhatsApp naast e-mail, SMS en push. Let op: nieuwe WhatsApp-abonnees staan standaard bovenaan, dus segmenteer niet blind op 'voorkeur WhatsApp'.",
    "week": 44
-  }
+  },
+  "id": "2026-10-30"
  },
  {
-  "id": "2026-10-29",
   "data": {
    "date": "2026-10-29",
    "items": [
@@ -3261,10 +3264,10 @@
    "title": "Klaviyo vertaalt nu je aanmeld- en afmeldpagina's",
    "tldr": "Rustige dag, alleen Klaviyo leverde. Je kunt nu aanmeld-, afmeld- en voorkeurspagina's automatisch laten vertalen, wat handig is voor klanten in Nederland en België. Ook nieuw: Location Hub voor winkels en stille uren voor SMS-campagnes.",
    "week": 44
-  }
+  },
+  "id": "2026-10-29"
  },
  {
-  "id": "2026-10-28",
   "data": {
    "date": "2026-10-28",
    "items": [
@@ -3311,10 +3314,10 @@
    "title": "Bloomreach accepteert nu segmenten uit je datawarehouse",
    "tldr": "Bloomreach laat sinds maandag segmenten uit elk datawarehouse of CDP binnenkomen via een open API, en Optimove doet iets vergelijkbaars met Snowflake. Interessant voor klanten met een eigen datateam; voor de rest verandert er nog niets.",
    "week": 44
-  }
+  },
+  "id": "2026-10-28"
  },
  {
-  "id": "2026-10-27",
   "data": {
    "date": "2026-10-27",
    "items": [
@@ -3353,10 +3356,10 @@
    "title": "Klaviyo exporteert campagneresultaten nu over alle kanalen",
    "tldr": "Rustige 24 uur. Klaviyo's campagne-export pakt nu e-mail, SMS, push en WhatsApp in één CSV, inclusief losse rijen per A/B-variant: handig om je BFCM-plan op echte cijfers te baseren.",
    "week": 44
-  }
+  },
+  "id": "2026-10-27"
  },
  {
-  "id": "2026-10-26",
   "data": {
    "date": "2026-10-26",
    "items": [
@@ -3471,10 +3474,10 @@
    "title": "Pixel-consent Italië en Safari-blokkade vragen actie",
    "tldr": "Op 29 oktober loopt de overgangstermijn van de Italiaanse privacytoezichthouder af: open-tracking in marketingmails naar Italiaanse ontvangers heeft dan toestemming nodig. Safari 27 blokkeert sinds deze maand externe diensten die e-mailadressen uit formulieren omzetten in tracking-ID's, dus check welke scripts op je aanmeldformulieren draaien. Verder was het een week van uitrol: Bloomreach Loomi Connect voor iedereen, de Raadspositie over de Digital Omnibus, Salesforce die Braze koopt, en vier kleine maar handige Klaviyo-updates.",
    "week": 44
-  }
+  },
+  "id": "2026-10-26"
  },
  {
-  "id": "2026-10-23",
   "data": {
    "date": "2026-10-23",
    "items": [
@@ -3524,10 +3527,10 @@
    "title": "Salesforce koopt Braze, Klaviyo-formulieren sneller on-brand",
    "tldr": "Rustige 24 uur bij de CRM-platforms. Klaviyo laat je nu één keer je huisstijl voor formulieren instellen, handig vlak voor BFCM. En wat we eerder misten: Salesforce koopt Braze voor 5,66 miljard dollar.",
    "week": 43
-  }
+  },
+  "id": "2026-10-23"
  },
  {
-  "id": "2026-10-22",
   "data": {
    "date": "2026-10-22",
    "items": [
@@ -3590,10 +3593,10 @@
    "title": "Bloomreach opent Loomi Connect via MCP voor iedereen",
    "tldr": "Bloomreach heeft Loomi Connect gisteren voor alle klanten opengezet: via MCP bedien je Engagement vanuit Claude, ChatGPT of Cursor, met campagnes en scenario's altijd als concept. En de EU-lidstaten hebben eindelijk hun positie over de Digital Omnibus, met minder cookieconsent nodig voor onder meer bereiksmeting.",
    "week": 43
-  }
+  },
+  "id": "2026-10-22"
  },
  {
-  "id": "2026-10-21",
   "data": {
    "date": "2026-10-21",
    "items": [
@@ -3624,10 +3627,10 @@
    "title": "Klaviyo-formulieren testen op je eigen site",
    "tldr": "Weer een rustige 24 uur: geen nieuwe AI-functies bij de CRM-platforms en geen nieuwe AI-tools die je werk deze week veranderen. Wel handig voor BFCM: in Klaviyo kun je een concept-formulier nu op je eigen site en op je telefoon bekijken voordat het live gaat.",
    "week": 43
-  }
+  },
+  "id": "2026-10-21"
  },
  {
-  "id": "2026-10-20",
   "data": {
    "date": "2026-10-20",
    "items": [
@@ -3677,10 +3680,10 @@
    "title": "Klaviyo-promptbibliotheek handig voor je BFCM-check",
    "tldr": "Rustige 24 uur: geen nieuwe releases bij Klaviyo, Bloomreach, Spotler, Deployteq of Copernica. Wel bruikbaar: Klaviyo's gratis promptbibliotheek met 17 BFCM-prompts en 34 Composer-prompts, die je ook in Claude of ChatGPT kunt gebruiken.",
    "week": 43
-  }
+  },
+  "id": "2026-10-20"
  },
  {
-  "id": "2026-10-19",
   "data": {
    "date": "2026-10-19",
    "items": [
@@ -3820,10 +3823,10 @@
    "title": "Klaviyo Customer Agent nu per land instelbaar",
    "tldr": "Klaviyo had de drukste week: Composer is uit de beta, en sinds 15 en 16 oktober kun je Customer Agent per land inrichten en bouwen vanuit Composer, zonder Composer-credits. Movable Ink en Validity openen hun platform via MCP, dus je kunt dynamische content en deliverability-data vanuit Claude of ChatGPT bevragen. Bij de Nederlandse platforms en op deliverability was het stil, en de Digital Omnibus zit nog steeds vast.",
    "week": 43
-  }
+  },
+  "id": "2026-10-19"
  },
  {
-  "id": "2026-10-16",
   "data": {
    "date": "2026-10-16",
    "items": [
@@ -3878,10 +3881,10 @@
    "title": "BFCM-flows: plan ook het terugzetten",
    "tldr": "Rustige dag bij de CRM-platforms. Het nuttigste van vandaag is een concreet draaiboek voor het aan- en weer uitzetten van BFCM-versies in je flows, en Gemini 4 Argon staat sinds maandag in de Gemini-app.",
    "week": 42
-  }
+  },
+  "id": "2026-10-16"
  },
  {
-  "id": "2026-10-15",
   "data": {
    "date": "2026-10-15",
    "items": [
@@ -3963,10 +3966,10 @@
    "title": "Klaviyo zet AI-HTML om naar drag-and-drop",
    "tldr": "Klaviyo kan sinds gisteren HTML-templates, ook door AI gegenereerde, omzetten naar bewerkbare drag-and-drop. Tegelijk kun je nu in sign-up forms toestemming voor e-mailtracking vragen, net op tijd voor de Italiaanse deadline van 28 oktober.",
    "week": 42
-  }
+  },
+  "id": "2026-10-15"
  },
  {
-  "id": "2026-10-14",
   "data": {
    "date": "2026-10-14",
    "items": [
@@ -4050,10 +4053,10 @@
    "title": "Klaviyo Composer is nu volwaardig, met SQL-analyse",
    "tldr": "Klaviyo heeft Composer uit de beta gehaald. Analyses lopen nu via SQL die je kunt controleren, ook via de Klaviyo MCP in Claude of ChatGPT. Verder: tot vier RFM-modellen per account, en OpenAI stopt in januari met GPT-4o in de API.",
    "week": 42
-  }
+  },
+  "id": "2026-10-14"
  },
  {
-  "id": "2026-10-13",
   "data": {
    "date": "2026-10-13",
    "items": [
@@ -4120,10 +4123,10 @@
    "title": "Digital Omnibus-stemming opnieuw niet doorgegaan",
    "tldr": "De Council-stemming over de Digital Omnibus van 11 oktober is niet doorgegaan, en er is geen nieuwe datum: cookie- en AVG-regels blijven dus voorlopig zoals ze zijn. Verder een rustige dag bij de platforms. De twee onderzoeken van vandaag gaan over productdata en consent, en daar kun je wel wat mee.",
    "week": 42
-  }
+  },
+  "id": "2026-10-13"
  },
  {
-  "id": "2026-10-12",
   "data": {
    "date": "2026-10-12",
    "items": [
@@ -4276,6 +4279,7 @@
    "title": "Claude analyseert je campagnedata nu in Sheets",
    "tldr": "Claude werkt sinds 6 oktober direct in Google Sheets. Daarmee duurt een campagne-analyse op een export uit Klaviyo of Deployteq minuten in plaats van een uur. Op platformgebied was het een rustige week, en op regelgeving moet je letten: de Digital Omnibus loopt vast en op 2 december loopt een AI Act-deadline af voor het markeren van AI-content.",
    "week": 42
-  }
+  },
+  "id": "2026-10-12"
  }
 ]
