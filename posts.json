@@ -1,6 +1,125 @@
 [
  {
   "data": {
+   "date": "2026-12-10",
+   "items": [
+    {
+     "body": "Deployteq heeft het platform op dinsdag 1 december rond 17.30 uur uit voorzorg offline gehaald na een cyberaanval. Al het in- en uitgaande dataverkeer is geblokkeerd. Bekende getroffen klanten zijn Transavia en Schiphol: geen boekingsbevestigingen, check-inmails, boardingpasses en pushmeldingen. Deployteq zegt pas weer op te starten als externe forensisch onderzoekers bevestigen dat het veilig is. Servers zijn opnieuw opgebouwd en er is een web application firewall toegevoegd. Of er klantdata is buitgemaakt, is nog niet bekend. Volgens berichten van rond 6 december lopen bij Transavia sommige mails weer, maar een bevestigde datum voor volledig herstel hebben we niet gevonden. Let op: wij hebben dit incident in de edities sinds 1 december ten onrechte als 'geen nieuws' afgedaan.\n\nVoor klanten: Deployteq-klanten moeten nu, als dat nog niet is gebeurd, alle wachtwoorden, API-tokens en webhook-secrets vernieuwen van systemen die aan Deployteq gekoppeld zijn (webshop, CDP, n8n/Make, SFTP). Wees alert op phishing die zich als Deployteq voordoet. Check per klant welke flows stilliggen: welkomst, verlaten winkelmand, servicemails. Sla geen campagnes in de wachtrij op die bij herstel in één keer de deur uit gaan; plan ze opnieuw in met een gecontroleerd volume. Kijk ook naar de meldplicht: als er persoonsgegevens zijn gelekt, is de klant van Deployteq de verwerkingsverantwoordelijke en moet hij binnen 72 uur bij de AP melden zodra dat duidelijk is. Bekijk de status op deployteq.com/nl/status.",
+     "section": "trend",
+     "sources": [
+      {
+       "label": "Luchtvaartnieuws: cyberaanval op e-mailplatform (3 dec)",
+       "url": "https://www.luchtvaartnieuws.nl/airlines/2026/12/03/emailplatform-transavia-kampt-met-zware-cyberaanval/"
+      },
+      {
+       "label": "Luchtvaartnieuws: drie dagen later nog niet hersteld (4 dec)",
+       "url": "https://www.luchtvaartnieuws.nl/airlines/2026/12/04/apps-en-mails-schiphol-en-transavia-werken-drie-dagen-na-cyberaanval-nog-niet/"
+      },
+      {
+       "label": "Security.NL",
+       "url": "https://www.security.nl/posting/964324/Transavia+en+Schiphol+kunnen+door+cyberaanval+geen+mails+versturen"
+      },
+      {
+       "label": "WaterAid NL: geen nieuwsbrieven door aanval op Deployteq",
+       "url": "https://www.wateraid.org/nl/nieuws-en-verhalen/cyberaanval-deployteq-uit-voorzorg-geen-nieuwsbrieven-en-geautomatiseerde-mails"
+      }
+     ],
+     "title": "Cyberaanval op Deployteq: platform sinds 1 december offline"
+    },
+    {
+     "body": "De Deployteq-storing laat zien hoe weinig klanten weten welke flows écht kritiek zijn. Met gestructureerde output maak je in een kwartier een runbook per klant. Je geeft ChatGPT alleen een lijst met flows en triggers, geen klantdata. Je vraagt om vaste JSON-velden, zodat je het resultaat direct in een sheet of Notion-tabel plakt en per klant vergelijkt.\n\nWerkt in elk abonnement; met een Project (ook in Free, met minder bestanden) bewaar je de instructies en kun je per klant een nieuwe chat starten. Zet geen e-mailadressen, klantnamen of exports in de prompt. Flownamen en volumes zijn genoeg.",
+     "evergreen": true,
+     "prompt": "Je bent CRM-lead bij een e-commercebureau. Hieronder staat de lijst met flows van één webshop (naam | trigger | kanaal | gemiddeld aantal verzendingen per dag).\n\nWelkomst | aanmelding nieuwsbrief | e-mail | 120\nVerlaten winkelmand | cart_abandoned | e-mail | 340\nBestelbevestiging | order_placed (vanuit Magento) | e-mail | 900\nReview-verzoek | 10 dagen na levering | e-mail | 600\nWin-back | 180 dagen geen aankoop | e-mail | 80\n\nGeef per flow één JSON-object in een array, zonder extra tekst, met deze velden:\n- flow\n- kritiek (\"hoog\", \"middel\" of \"laag\": hoog = klant mist essentiële info of er gaat direct omzet verloren)\n- impact_per_dag (één zin, onderbouwd met het volume)\n- max_uitval (in uren voordat het schade doet)\n- fallback (wat doe je als de ESP uitvalt: bijvoorbeeld 'webshop verstuurt zelf', 'pauzeren', 'handmatig via ander platform')\n- inhaalactie (wat doe je bij herstel: inhalen, overslaan of selectief inhalen, en waarom)\n- eigenaar (rol, geen naam)\n\nRegels: wees kritisch, niet alles is kritiek. Een gemiste review-mail is geen ramp. Een bestelbevestiging wel. Benoem wanneer inhalen juist schade doet, bijvoorbeeld een verlaten-winkelmandmail na een week.",
+     "section": "technique",
+     "sources": [
+      {
+       "label": "OpenAI: Projects in ChatGPT",
+       "url": "https://help.openai.com/en/articles/8555545-projects-in-chatgpt"
+      }
+     ],
+     "tags": [
+      "ChatGPT",
+      "Continuïteit"
+     ],
+     "title": "Een noodplan per kritieke flow met ChatGPT als JSON"
+    },
+    {
+     "body": "Microsoft hernoemt Copilot Notebooks naar Workspaces: een gedeelde plek waar een team chats, bestanden en Copilot-werk bundelt, met een activiteitenfeed en groepseigendom. Volgens het Message Center gaat de standaardrelease in december, de uitgestelde release in januari 2027; bestaande notebooks worden automatisch omgezet. Voor CRM-teams op Microsoft 365 is dit een logische plek voor een klantdossier: briefings, rapportages en het noodplan van hierboven bij elkaar, voor het hele team.",
+     "section": "ai",
+     "sources": [
+      {
+       "label": "Message Center MC1559638",
+       "url": "https://mc.merill.net/message/MC1559638"
+      },
+      {
+       "label": "Super Simple 365: Notebooks wordt Workspaces",
+       "url": "https://supersimple365.com/?p=15864"
+      }
+     ],
+     "tags": [
+      "Copilot",
+      "Microsoft 365",
+      "Samenwerken"
+     ],
+     "title": "Copilot Notebooks wordt Workspaces, wereldwijd vanaf december",
+     "verdict": {
+      "gdpr": "binnen de Microsoft 365-tenant en EU Data Boundary; geen klantexports uploaden zonder afspraak",
+      "impact": "minder zoekwerk bij overdracht tussen collega's; geen directe campagnewinst",
+      "integration": "Microsoft 365-bestanden (SharePoint, OneDrive); geen directe ESP-koppeling",
+      "maturity": "uitrol loopt, data verschillen per bron",
+      "price": "functies hangen af van de Copilot-licentie",
+      "relevance": "middel, alleen voor teams die al in Microsoft 365 Copilot werken"
+     }
+    },
+    {
+     "body": "Brevo (voorheen Sendinblue) is een Franse ESP met marketing- én transactionele e-mail via API of SMTP. Brevo zegt alle data in de EU te hosten, bij OVH in Frankrijk en Duitsland en op Google Cloud in België. Daarmee is het een logische kandidaat als je voor een klant een reserveroute wilt voor de paar mails die nooit mogen stoppen.\n\nWaarvoor naast je huidige platform: een slapende SMTP-route voor servicemails, zodat je bij uitval van de hoofd-ESP binnen een uur kunt omschakelen. Let op: bij veel webshops komt de bestelbevestiging uit Shopify of Magento zelf en niet uit de ESP; check dat eerst. En een koud domein of IP bij een nieuwe verzender heeft opbouw nodig, dus zet SPF en DKIM vooraf klaar en stuur af en toe wat verkeer. Het gratis plan geeft 300 mails per dag; Starter begint volgens Brevo bij $9 per maand, afhankelijk van volume. Vervangen van Deployteq of Klaviyo is het niet: segmentatie en flows zijn eenvoudiger.",
+     "evergreen": true,
+     "section": "tools",
+     "sources": [
+      {
+       "label": "Brevo: Data storage location",
+       "url": "https://help.brevo.com/hc/en-us/articles/360001005510-Data-storage-location"
+      },
+      {
+       "label": "Brevo: pricing plans",
+       "url": "https://help.brevo.com/hc/en-us/articles/208589409"
+      }
+     ],
+     "tags": [
+      "Brevo",
+      "ESP",
+      "Continuïteit"
+     ],
+     "title": "Tool in de spotlight: Brevo als EU-uitwijkroute",
+     "verdict": {
+      "gdpr": "EU-hosting volgens Brevo; controleer de subverwerkerslijst",
+      "impact": "voorkomt dagen zonder servicemails; opzet ca. een halve dag per klant",
+      "integration": "API, SMTP, Zapier, Make; MCP voor ChatGPT en Claude",
+      "maturity": "volwassen, grote Europese speler",
+      "price": "gratis tot 300 mails per dag; betaald vanaf ca. $9 per maand",
+      "relevance": "hoog als noodroute, laag als hoofdplatform voor onze klanten"
+     }
+    },
+    {
+     "body": "Draai de ChatGPT-prompt hierboven op de flowlijst van één Deployteq-klant. Bespreek de 'hoog'-flows met de klant, check of de tokens al vernieuwd zijn, en spreek af welke campagnes bij herstel wel en niet ingehaald worden.",
+     "section": "action",
+     "title": "Maak vandaag het noodplan voor één Deployteq-klant"
+    }
+   ],
+   "kind": "day",
+   "quiet": [
+    "Klaviyo: geen productnieuws sinds gisteren, alleen een investeerdersgesprek op de Barclays-conferentie.",
+    "Spotler en Copernica: geen gedateerd nieuws gevonden.",
+    "Bloomreach: geen nieuwe releases gevonden sinds de BFCM-cijfers van 3 december."
+   ],
+   "title": "Deployteq ligt al ruim een week plat",
+   "tldr": "Deployteq is sinds 1 december offline na een cyberaanval. Wij hebben dat in eerdere edities gemist; vandaag staat het bovenaan, met een noodplan-techniek en een EU-uitwijkroute.",
+   "week": 50
+  },
+  "id": "2026-12-10"
+ },
+ {
+  "data": {
    "date": "2026-12-09",
    "items": [
     {
