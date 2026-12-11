@@ -1,5 +1,119 @@
 [
  {
+  "id": "2026-12-11",
+  "data": {
+   "date": "2026-12-11",
+   "week": 50,
+   "kind": "day",
+   "title": "Na Deployteq: claim op zoekdata Bloomreach-retailers",
+   "tldr": "Een afpersingsgroep claimt zoekdata van 16 retailers; op de meeste sites draait Bloomreach-code. Onbevestigd, maar na Deployteq is leveranciersrisico geen theorie meer.",
+   "items": [
+    {
+     "section": "trend",
+     "title": "n0n claimt zoekdata van retailers, spoor leidt naar Bloomreach (onbevestigd)",
+     "body": "De afpersingsgroep n0n zette op 7 december 26 organisaties op zijn lekensite, waaronder 16 retailers zoals Kohl's en The North Face. De groep zegt hun zoeklogs van shoppers te hebben, geen wachtwoorden of betaalgegevens. Volgens Ransomnews draait op 8 van de 12 retailsites die te laden waren Bloomreach-code. n0n noemt zelf geen leverancier en Bloomreach heeft geen lek gemeld. Een andere verklaring, zoals gehackte retaileraccounts, is ook mogelijk. Er is wel een precedent: het Zuid-Afrikaanse TFG meldde in november dat Bloomreach hen had geïnformeerd over onbevoegde toegang tot systemen met data van webshop Bash. Bloomreach zei toen dat het vooral om zoekanalytics en chats met de shopping-assistent ging.\n\nVoor klanten: dit is een claim, geen bevestigd lek. Maar Bloomreach-klanten doen er goed aan nu drie dingen te checken: wie er toegang heeft tot het Bloomreach-account (oud-medewerkers, bureaus, gedeelde logins), of tweestapsverificatie overal aan staat, en welke persoonsgegevens er in zoek- en chatdata terechtkomen. Vraag je accountmanager om een schriftelijke reactie op de n0n-claim. Na Deployteq is dit ook het moment om per klant vast te leggen welke data bij welke leverancier staat en wie de meldplicht oppakt.",
+     "sources": [
+      {
+       "label": "Ransomnews: n0n-claims, 8 van 12 sites draaien Bloomreach",
+       "url": "https://ransomnews.com/n0n-retail-claims-bloomreach-search-data-2026/"
+      },
+      {
+       "label": "MyBroadband: TFG over toegang via Bloomreach",
+       "url": "https://mybroadband.co.za/news/security/678969-hackers-steal-id-numbers-and-personal-information-of-south-african-retail-giants-customers.html"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Klantdata pseudonimiseren vóór je het in een AI-tool zet",
+     "tags": [
+      "Algemeen",
+      "AVG"
+     ],
+     "evergreen": true,
+     "body": "Twee leverancierslekken in twee weken zijn een goede reden om strenger te zijn met wat je in AI-tools plakt. Voor de meeste analyses heeft het model geen e-mailadres of naam nodig. Een vast ID, een postcodegebied en een leeftijdsklasse zijn genoeg. Werkwijze: vervang in je export eerst de directe kenmerken door een willekeurige code en bewaar de sleuteltabel lokaal. Pas daarna upload je. De AI-uitkomst koppel je later zelf terug via die sleutel.\n\nLet op: gepseudonimiseerde data is volgens de AVG en de EDPB nog steeds persoonsgegevens, dus je verwerkersafspraken blijven nodig. Het verkleint wel de schade als er iets lekt. Je kunt het model ook laten controleren of er nog iets herleidbaars in een bestand zit, maar draai die check op een kleine steekproef, niet op het volledige bestand. Werkt in elk AI-platform; gebruik een zakelijk abonnement waarbij je data niet voor training wordt gebruikt.",
+     "prompt": "Stap 1 (in Excel of Google Sheets, niet in de AI-tool): vervang de kolommen e-mail, naam, telefoon en straat+huisnummer door een kolom klant_id met een willekeurige code (bijv. =\"K\"&RANDBETWEEN(100000;999999), daarna plakken als waarden). Zet postcode om naar alleen de cijfers (1012) en geboortedatum naar een leeftijdsklasse (25-34). Sla de sleuteltabel klant_id ↔ e-mail apart en lokaal op.\n\nStap 2 (eerste 20 rijen in de AI-tool):\n\"Hieronder staan 20 rijen uit een klantexport voor een webshop. Controleer of er nog gegevens in staan waarmee iemand direct of indirect herleidbaar is: e-mailadressen, namen, telefoonnummers, volledige adressen, ordernummers, vrije tekstvelden met namen, of zeldzame combinaties (bijv. een postcode met maar één klant). Geef per kolom: kolomnaam | risico (hoog/middel/laag) | waarom | wat ik moet doen (verwijderen, grover maken, houden). Geef alleen de tabel.\"\n\nStap 3 (pas na een schone check het volledige bestand):\n\"Maak op basis van dit bestand vijf segmenten voor een januari-win-backcampagne. Geef per segment: criteria, aantal klant_id's, voorgestelde boodschap en de lijst klant_id's als CSV.\"\n\nStap 4: koppel de klant_id's lokaal terug aan e-mailadressen en importeer het segment in je ESP.",
+     "sources": [
+      {
+       "label": "EDPB: Guidelines 01/2025 on Pseudonymisation",
+       "url": "https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2025/guidelines-012025-pseudonymisation_en"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "Gemini agent kan taken doorzetten naar Claude",
+     "tags": [
+      "Gemini",
+      "Claude",
+      "Agents"
+     ],
+     "body": "Google breidde op 9 december de Gemini agent voor bedrijven uit. Beheerders kunnen nu ook Claude Opus 5.5 en Sonnet 5.5 inschakelen; OpenAI-modellen volgen in preview. Daarnaast zijn er 'minis' in preview: agents met een eigen Workspace-account, inbox en Drive, die voor een team werken. Voor CRM-teams op Google Workspace betekent dit dat je niet meer per taak van tool hoeft te wisselen, maar het blijft vroeg: de uitrol is geleidelijk, eerst voor Business Standard en Business Plus.",
+     "verdict": {
+      "relevance": "middel, alleen voor teams op Google Workspace",
+      "integration": "Gmail, Drive, Sheets; geen directe ESP-koppeling",
+      "gdpr": "binnen je Workspace-tenant; check waar Claude-verzoeken via Google verwerkt worden voordat je klantdata gebruikt",
+      "maturity": "minis in preview, uitrol geleidelijk",
+      "price": "onderdeel van Workspace-abonnement; kosten voor Claude via Google onbekend",
+      "impact": "klein tot je minis echt inzet voor terugkerend werk zoals weekrapportages"
+     },
+     "sources": [
+      {
+       "label": "Google: Bringing the Gemini agent to businesses everywhere",
+       "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+      },
+      {
+       "label": "TechCrunch: Google launches Gemini minis (9 dec)",
+       "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Customer.io segmenteert nu op mailboxprovider en bouncetype",
+     "tags": [
+      "Customer.io",
+      "ESP",
+      "Deliverability"
+     ],
+     "body": "Customer.io voegde op 8 december twee segmentvoorwaarden toe: 'Inbox provider' (Gmail, Outlook enzovoort) en hard of soft bounce bij 'has ever bounced'. Dat klinkt klein, maar het lost een echt probleem op: zakt je reputatie bij Gmail, dan sluit je Gmail-ontvangers tijdelijk uit of stuur je ze alleen je meest betrokken segment, zonder dat de rest van je lijst eronder lijdt. Volgens een externe analyse werkt de providerdata alleen bij verzending via Mailgun en tellen bouncetypes pas vanaf eind juli; dat hebben we niet op de eigen site kunnen bevestigen.\n\nWaarvoor naast je huidige platform: Customer.io is sterk in event-gedreven flows voor apps en abonnementen, minder in kant-en-klare e-commerceflows dan Klaviyo. Voor onze klanten vooral interessant als referentie: kun je in je eigen ESP segmenteren op domein (@gmail.com, @outlook.com, @hotmail.com)? Zo niet, dan is dat een vraag voor je accountmanager.",
+     "verdict": {
+      "relevance": "middel; vooral als voorbeeld van wat je ESP zou moeten kunnen",
+      "integration": "API, Segment-achtige Data Pipelines, webhooks; geen native Shopify-flows zoals Klaviyo",
+      "gdpr": "keuze voor EU-datacenter bij aanmelding",
+      "maturity": "volwassen platform; deze functie nieuw",
+      "price": "Essentials vanaf $100 per maand (5.000 profielen)",
+      "impact": "bij een Gmail-reputatiedip kun je binnen een uur bijsturen in plaats van de hele lijst te pauzeren"
+     },
+     "sources": [
+      {
+       "label": "Customer.io: release notes",
+       "url": "https://docs.customer.io/release-notes/"
+      },
+      {
+       "label": "Customer.io: data-driven segments",
+       "url": "https://docs.customer.io/journeys/data-driven-segments/"
+      },
+      {
+       "label": "Customer.io: pricing",
+       "url": "https://customer.io/pricing"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Check vandaag wie er in het Bloomreach-account kan",
+     "body": "Haal voor één Bloomreach-klant de gebruikerslijst op. Verwijder oud-medewerkers en ongebruikte bureau-accounts, zet tweestapsverificatie aan waar dat nog niet zo is en vraag de accountmanager schriftelijk om een reactie op de n0n-claim."
+    }
+   ],
+   "quiet": [
+    "Deployteq: geen nieuwe statusupdate gevonden in openbare bronnen na 5 december; kijk op deployteq.com/nl/status.",
+    "Klaviyo: geen productnieuws sinds de Barclays-presentatie van gisteren.",
+    "Spotler en Copernica: geen gedateerd nieuws gevonden."
+   ]
+  }
+ },
+ {
   "data": {
    "date": "2026-12-10",
    "items": [
