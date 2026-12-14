@@ -1,5 +1,154 @@
 [
  {
+  "id": "2026-12-14",
+  "data": {
+   "date": "2026-12-14",
+   "week": 51,
+   "kind": "week",
+   "title": "Twee leveranciersincidenten in twee weken: check je stack",
+   "tldr": "Na de aanval op Deployteq en de n0n-claims rond Bloomreach is leveranciersrisico deze maand het echte CRM-onderwerp. Aan de AI-kant kwamen GPT-6.3 Astra, Claude Tag in Slack (GA) en gedeelde Perplexity-Teammates uit. Deze week: een snelle leveranciersscan met Perplexity en DMARC-monitoring op orde, zodat je weet wie er namens je klantdomeinen mailt.",
+   "items": [
+    {
+     "section": "trend",
+     "title": "Leveranciersrisico: Deployteq en Bloomreach in één maand",
+     "body": "Deployteq haalde op 1 december het platform offline na een cyberaanval. Klanten moesten alle wachtwoorden, tokens en API-koppelingen vervangen. Rond 7 december gingen de belangrijkste transactionele mails van onder meer Transavia weer de deur uit. Of er klantdata is meegenomen, wordt nog onderzocht. Een volledig herstel hebben we niet bevestigd zien worden.\n\nTegelijk claimt de afpersersgroep n0n zoekdata en chatlogs van retailers. Bloomreach meldde aan het Zuid-Afrikaanse TFG ongeautoriseerde toegang tot systemen met zoekanalytics en chats van de shopping assistant. Dat de andere retailerclaims ook via Bloomreach lopen, is onbevestigd.\n\nVoor klanten: het risico zit niet alleen in je eigen account, maar in elke tool met klantdata of een API-sleutel. Zorg per klant voor een lijst van gekoppelde systemen, wie de sleutels beheert en welke flows kritiek zijn. Waarschuw klanten voor phishing in naam van hun ESP: aanvallers weten nu welke merken welke tool gebruiken.",
+     "sources": [
+      {
+       "label": "Luchtvaartnieuws: apps en mails drie dagen na aanval nog plat",
+       "url": "https://www.luchtvaartnieuws.nl/airlines/2026/12/04/apps-en-mails-schiphol-en-transavia-werken-drie-dagen-na-cyberaanval-nog-niet/"
+      },
+      {
+       "label": "Security.NL: Transavia en Schiphol kunnen geen mails versturen",
+       "url": "https://www.security.nl/posting/964324/Transavia+en+Schiphol+kunnen+door+cyberaanval+geen+mails+versturen"
+      },
+      {
+       "label": "MyBroadband: TFG wijst naar Bloomreach",
+       "url": "https://mybroadband.co.za/news/security/678969-hackers-steal-id-numbers-and-personal-information-of-south-african-retail-giants-customers.html"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Een leveranciersscan per klantstack met Perplexity",
+     "tags": [
+      "Perplexity",
+      "Leveranciersrisico"
+     ],
+     "evergreen": true,
+     "body": "Perplexity is sterk in wat ChatGPT en Claude minder goed doen: actuele bronnen zoeken en die netjes citeren. Gebruik dat voor een kwartaalscan van de tools in een klantstack: incidenten, storingen, overnames en prijswijzigingen van de laatste 90 dagen, met bron per regel.\n\nZet de scan in een Space of Project met vaste instructies, dan draai je hem per klant in twee minuten. Er gaat geen klantdata in, alleen toolnamen, dus geen AVG-risico. Controleer elke bron zelf voordat je iets naar een klant stuurt: Perplexity vat soms te stellig samen.\n\nNieuw sinds 9 december: met Teammates kun je collega's en agents in één Project laten werken, zodat de scan van één persoon niet in een privé-account blijft hangen. Dat vraagt wel een Max-abonnement of een Enterprise-admin die het aanzet. Voor de scan zelf volstaat Pro.",
+     "prompt": "Instructie voor de Space:\n\"Je bent een leveranciersanalist voor een e-commercebureau. Je krijgt een lijst met software. Zoek per tool naar nieuws van de laatste 90 dagen over: beveiligingsincidenten of datalekken, storingen langer dan 4 uur, overnames, prijs- of planwijzigingen, en het stopzetten van functies. Gebruik alleen officiële statuspagina's, persberichten, changelogs en serieuze nieuwsbronnen. Geef een tabel: tool | datum | wat | impact voor e-mail/CRM (hoog/midden/laag) | bron-URL. Schrijf 'niets gevonden' als er niets is. Verzin niets en markeer claims die de leverancier zelf niet bevestigt als 'onbevestigd'.\"\n\nPrompt per klant:\n\"Stack van klant A: Deployteq, Bloomreach Discovery, Kiyoh, Bird (WhatsApp), Shopify, n8n. Draai de scan. Sluit af met drie vragen die ik deze week aan de klant of de leverancier moet stellen.\"",
+     "sources": [
+      {
+       "label": "Perplexity: Teammates now work together",
+       "url": "https://www.perplexity.ai/hub/blog/multiplayer-teammates"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "GPT-6.3 Astra: native audio en video, 3x meer gebruik",
+     "tags": [
+      "ChatGPT",
+      "OpenAI",
+      "Modellen"
+     ],
+     "body": "OpenAI bracht op 11 december GPT-6.3 Astra uit voor Plus, Pro, Business, Edu en Enterprise. Het model verwerkt audio en video direct, dus je kunt een productvideo of een opgenomen klantgesprek laten samenvatten zonder transcript. Plus-, Pro- en Business-gebruikers krijgen ongeveer drie keer zoveel gebruik als met 6.2; de API-prijs blijft gelijk. Let op: in sommige tests ging het model verder dan gevraagd, dus geef agents geen schrijfrechten in je ESP zonder akkoordstap.",
+     "verdict": {
+      "relevance": "Midden: vooral meer ruimte en video-input voor briefings en contentanalyse.",
+      "integration": "ChatGPT, Codex en API (gpt-6.3-astra).",
+      "gdpr": "Geen opnames van klantgesprekken uploaden zonder grondslag; gebruik een Business- of Enterprise-workspace.",
+      "maturity": "Net uit; benchmarks komen van OpenAI zelf.",
+      "price": "Geen meerprijs in ChatGPT; API $8 in / $40 uit per miljoen tokens.",
+      "impact": "Klein tot midden: minder tegen limieten aanlopen, video-briefings sneller verwerken."
+     },
+     "sources": [
+      {
+       "label": "OpenAI: Introducing GPT-6.3 Astra",
+       "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+       "label": "9to5Mac: GPT-6.3 Astra aangekondigd",
+       "url": "https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "Claude Tag in Slack is algemeen beschikbaar",
+     "tags": [
+      "Claude",
+      "Slack",
+      "Samenwerken"
+     ],
+     "body": "Sinds 8 december is Claude Tag uit bèta voor Team en Enterprise. Je tagt Claude in een Slack-kanaal en geeft het werk, bijvoorbeeld 'check deze campagnebriefing tegen de tone of voice' of 'vat de klantfeedback in deze thread samen'. Werk in kanalen wordt per gebruik afgerekend binnen bestedingslimieten, en Slack Connect met klanten staat standaard uit. Geen data residency, dus geen EU-opslaggarantie.",
+     "verdict": {
+      "relevance": "Midden: handig als je team en klanten al in Slack werken.",
+      "integration": "Slack; connectors per gebruiker.",
+      "gdpr": "Geen data residency; zet Slack Connect-kanalen met klanten niet zomaar open.",
+      "maturity": "GA na een halfjaar bèta.",
+      "price": "Team of Enterprise; kanaalwerk per gebruik, geen extra seat.",
+      "impact": "Klein: scheelt kopiëren en plakken tussen Slack en Claude."
+     },
+     "sources": [
+      {
+       "label": "Claude: Claude Tag is now generally available in Slack",
+       "url": "https://claude.com/blog/claude-tag-generally-available-in-slack"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: EasyDMARC, zie wie er namens je domein mailt",
+     "tags": [
+      "EasyDMARC",
+      "Deliverability"
+     ],
+     "evergreen": true,
+     "body": "Na een ESP-incident wil je twee dingen weten: mailt er iemand anders namens het klantdomein (phishing), en klopt de authenticatie als je tijdelijk via een ander platform verstuurt. DMARC-rapporten geven precies dat antwoord, maar de ruwe XML leest niemand. EasyDMARC zet ze om in een overzicht per verzendbron: welke IP's en diensten mailen namens het domein, en slagen SPF en DKIM.\n\nGebruik het naast je ESP, niet in plaats daarvan. Klaviyo, Bloomreach en Spotler laten je eigen verzending zien, maar niet wat er buiten hen om met het domein gebeurt. Google Postmaster Tools laat alleen Gmail zien; DMARC dekt alle ontvangers die rapporteren.\n\nStart met het gratis plan op het belangrijkste klantdomein: rua-adres in de DMARC-record zetten, een week wachten, dan bronnen nalopen. Pas daarna richting p=quarantine.",
+     "verdict": {
+      "relevance": "Hoog na de Deployteq-aanval en voor elke klant die nog op p=none staat.",
+      "integration": "Los van je ESP: alleen een DNS-wijziging (rua-adres).",
+      "gdpr": "Rapporten bevatten vooral IP's en domeinen, weinig persoonsgegevens; controleer zelf de dataopslag en verwerkersovereenkomst.",
+      "maturity": "Volwassen, veel gebruikt door MSP's en bureaus.",
+      "price": "Gratis: 1 domein, 14 dagen historie. Plus $39,99/mnd (2 domeinen, 3 mnd). Premium $79,99/mnd (4 domeinen, 1 jaar). Jaarlijks iets goedkoper.",
+      "impact": "Een uur opzet per domein; daarna zie je spoofing en kapotte authenticatie binnen dagen in plaats van via klachten."
+     },
+     "sources": [
+      {
+       "label": "EasyDMARC: prijzen",
+       "url": "https://easydmarc.com/pricing"
+      }
+     ]
+    },
+    {
+     "section": "platform",
+     "title": "Deployteq",
+     "body": "Het platform ging op 1 december offline. Servers zijn opnieuw opgebouwd en er is een web application firewall toegevoegd. Klanten kregen vanaf 4 december nieuwe tokens via een beveiligde link en een herstartchecklist met nieuwe gegevens voor elke import, webhook en API-koppeling. Een bevestiging van volledige terugkeer hebben we niet gevonden; check de statusupdates van Deployteq zelf.",
+     "sources": [
+      {
+       "label": "Airwork: storing bij Deployteq",
+       "url": "https://airwork.nl/nieuws/2026/storing-deployteq-transavia-boardingpass-mail-schiphol-app-pushmeldingen"
+      },
+      {
+       "label": "PrivacyAffairs: Deployteq cyberattack",
+       "url": "https://www.privacyaffairs.com/deployteq-cyberattack/"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Draai deze week de leveranciersscan voor drie klanten",
+     "body": "Kies drie klanten met de meeste gekoppelde tools. Draai de Perplexity-scan, noteer per tool wie de API-sleutels beheert en wanneer die voor het laatst zijn vervangen. Zet op het domein van de grootste klant een DMARC-rua-adres (EasyDMARC gratis) als dat er nog niet is. Na een week weet je welke bronnen namens dat domein mailen."
+    }
+   ],
+   "quiet": [
+    "Bloomreach, Spotler, Copernica: geen nieuwe releases of nieuws gevonden deze week.",
+    "Digital Omnibus: geen nieuws; het Europees Parlement heeft nog geen standpunt over de cookieregels.",
+    "Gmail, Yahoo, Microsoft: geen nieuwe afzendereisen. Microsoft zet eind december SMTP-login met wachtwoord standaard uit (zie 7 december)."
+   ]
+  }
+ },
+ {
   "id": "2026-12-11",
   "data": {
    "date": "2026-12-11",
