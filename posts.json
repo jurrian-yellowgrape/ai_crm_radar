@@ -1,5 +1,91 @@
 [
  {
+  "id": "2026-12-15",
+  "data": {
+   "date": "2026-12-15",
+   "week": 51,
+   "kind": "day",
+   "title": "Deployteq weer online: check wat er terugkwam",
+   "tldr": "Deployteq meldt dat het platform sinds vrijdagavond 11 december weer draait. Rustige AI-dag, dus vandaag vooral: controleer flows en deliverability voordat je weer op volle kracht verstuurt.",
+   "items": [
+    {
+     "section": "platform",
+     "title": "Deployteq",
+     "body": "Deployteq meldde vrijdagavond 11 december dat de problemen zijn opgelost en de systemen weer online staan, na de aanval van 1 december. Volgens een minder gevestigde incidentsite ging het herstel gefaseerd door tot 13 december en is teruggezet vanaf een back-up van 28 november. Dan zouden wijzigingen tussen 28 november en 1 december weg zijn. Dat is onbevestigd, maar wel het eerste wat je controleert.\n\nOf er klantdata is ingezien of meegenomen, is nog niet bekend. Deployteq zegt getroffen klanten zelf te benaderen als het forensisch onderzoek daar aanleiding toe geeft. Het advies om wachtwoorden, tokens en koppelingen naar webshop, CRM en SFTP te vernieuwen blijft staan.",
+     "sources": [
+      {
+       "label": "Luchtvaartnieuws: cyberaanval op cyberaanval (14 december)",
+       "url": "https://www.luchtvaartnieuws.nl/aanbieding/2026/12/14/cyberaanval-op-cyberaanval-bij-luchtvaartmaatschappijen/"
+      },
+      {
+       "label": "Breachidents: tijdlijn Deployteq-incident (onbevestigde details)",
+       "url": "https://breachidents.com/incidents/deployteq-dec-2026-platform-cyberattack-messaging-outage"
+      },
+      {
+       "label": "Airwork: storing Deployteq raakt Transavia en Schiphol",
+       "url": "https://airwork.nl/nieuws/2026/storing-deployteq-transavia-boardingpass-mail-schiphol-app-pushmeldingen"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Herstartcheck per flow met Claude, als vaste tabel",
+     "tags": [
+      "Claude",
+      "Flowaudit"
+     ],
+     "evergreen": true,
+     "body": "Na twee weken stilstand wil je niet dat een verlaten-winkelmandflow alsnog mails van 30 november verstuurt, of dat een Black Friday-flow weer aanspringt. Laat Claude de vergelijking doen tussen je inventaris van vóór het incident (bijvoorbeeld het noodplan van 10 december) en de huidige stand in Deployteq.\n\nWerkwijze: exporteer of kopieer per klant de lijst met flows, triggers, status en laatste wijzigingsdatum. Plak die naast je oude inventaris en vraag om een vaste tabel met een oordeel per flow. Een Claude Pro-abonnement volstaat. Zet het in een Project per klant, dan kun je de check over een week herhalen.\n\nAVG: gebruik alleen flownamen, triggers, aantallen en datums. Geen e-mailadressen of profielexports uploaden.",
+     "prompt": "Je bent CRM-specialist en controleert een e-mailplatform na een storing van 1 tot 11 december. Het platform is mogelijk teruggezet vanaf een back-up van 28 november.\n\nInput A: inventaris van vóór het incident (flownaam, trigger, status, kritiek ja/nee).\nInput B: huidige stand (flownaam, trigger, status, laatste wijziging, wachtrij of aantal geplande mails).\n\nGeef per flow één rij in deze tabel:\nflow | verschil A vs B | risico (hoog/midden/laag) | waarom | actie vóór herstart\n\nRegels:\n- Markeer als hoog: flows met een wachtrij van vóór 11 december, tijdgebonden flows (Black Friday, Cyber Monday, kerstdeadline), en flows die in A wel en in B niet bestaan.\n- Markeer wijzigingsdatums tussen 28 november en 1 december als 'mogelijk verloren wijziging'.\n- Verzin geen flows of aantallen; schrijf 'onbekend' als het ontbreekt.\nSluit af met de vijf acties in volgorde van urgentie.\n\n[plak A]\n[plak B]",
+     "sources": [
+      {
+       "label": "Claude: abonnementen",
+       "url": "https://claude.com/pricing"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: GlockApps, een seedtest vóór de herstart",
+     "tags": [
+      "GlockApps",
+      "Deliverability"
+     ],
+     "evergreen": true,
+     "body": "Na een lange stilte is de eerste grote verzending het risico. Mailboxproviders zien ineens weer volume, en je weet niet of authenticatie na de herbouw nog klopt. GlockApps stuurt je mail naar een set testadressen bij Gmail, Outlook, Yahoo en andere providers en laat zien of hij in de inbox, het tabblad Promoties of spam landt. Daarnaast controleert hij SPF, DKIM en DMARC van die verzending.\n\nGebruik het naast je ESP, niet in plaats daarvan. Deployteq, Spotler en Klaviyo vertellen je wat er bezorgd is, niet waar het landt. Google Postmaster Tools ziet alleen Gmail en loopt een dag achter. Een seedtest geeft binnen een paar minuten een beeld per provider.\n\nMet het gratis account kun je twee tests doen. Voor incidenteel gebruik zijn er losse creditpakketten, dus je hoeft geen abonnement te nemen voor één herstart.",
+     "verdict": {
+      "relevance": "Hoog deze week voor Deployteq-klanten, daarna nuttig bij elke IP-, domein- of platformwissel.",
+      "integration": "Los van je ESP: je voegt de seedlijst toe aan een testsegment of stuurt een testmail.",
+      "gdpr": "Er gaan alleen je eigen testmails naar seedadressen, geen klantdata. Controleer zelf waar de data staat en of er een verwerkersovereenkomst is.",
+      "maturity": "Volwassen tool, veel gebruikt door deliverability-specialisten.",
+      "price": "Gratis: 2 tests. Losse credits: 3 voor $16,99, 10 voor $47,99, 20 voor $75,99. Abonnementen Essential, Growth en Enterprise; reviewsites noemen $59 tot $129 per maand, check de actuele prijs op de site.",
+      "impact": "Een kwartier per test. Je voorkomt dat de eerste campagne na de herstart ongemerkt in spam belandt."
+     },
+     "sources": [
+      {
+       "label": "GlockApps: prijzen",
+       "url": "https://glockapps.com/pricing"
+      },
+      {
+       "label": "GlockApps: losse creditpakketten",
+       "url": "https://glockapps.com/pricing/monthly/spam-test-credit-packs/"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Draai vandaag de herstartcheck voor één Deployteq-klant",
+     "body": "Kies de Deployteq-klant met de meeste omzet uit flows. Draai de Claude-herstartcheck, zet hoog-risicoflows op pauze tot je ze hebt nagelopen, en stuur de eerste campagne pas na een GlockApps-seedtest. Begin met je meest betrokken segment en bouw het volume in een paar dagen op."
+    }
+   ],
+   "quiet": [
+    "Klaviyo, Spotler en Copernica: geen nieuwe releases gevonden sinds gisteren.",
+    "Bloomreach: nog steeds geen eigen verklaring over de n0n-claims; de link blijft onbevestigd.",
+    "AI-platforms: geen nieuwe functies sinds de editie van gisteren die je werk deze week veranderen."
+   ]
+  }
+ },
+ {
   "id": "2026-12-14",
   "data": {
    "date": "2026-12-14",
