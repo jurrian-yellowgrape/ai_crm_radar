@@ -1,5 +1,100 @@
 [
  {
+  "id": "2026-12-16",
+  "data": {
+   "date": "2026-12-16",
+   "week": 51,
+   "kind": "day",
+   "title": "ChatGPT voegt Chat en Work samen: één tegoed",
+   "tldr": "Rustige dag. ChatGPT trekt Chat, Work en Codex sinds 14 december uit één gebruikstegoed; zware taken als deep research en beeld eten daar sneller van. Verder: A/B-uitslagen checken vóór je een winnaar kiest, en Stripo voor templates die je ESP-editor niet aankan.",
+   "items": [
+    {
+     "section": "ai",
+     "title": "ChatGPT: Chat en Work samengevoegd, één tegoed met Codex",
+     "tags": [
+      "ChatGPT",
+      "OpenAI",
+      "Abonnementen"
+     ],
+     "body": "Sinds 14 december zijn de tabbladen Chat en Work in ChatGPT één omgeving voor Plus, Pro en Business. Alles behalve gewone Instant-tekstchats (hogere redeneerstanden, tools, deep research, beeld, voice) gaat van één gedeeld tegoed af, dat ook Codex gebruikt. Hoe groot dat tegoed is, heeft OpenAI nog niet gepubliceerd; volgens berichtgeving kost een beeld 3 à 5 keer zoveel als een vergelijkbare tekstbeurt.\n\nPraktisch: wie in december veel productbeelden of deep-research-rapporten draait, kan sneller tegen de grens lopen. Doe eenvoudige herschrijf- en variantenklussen in Instant en bewaar het tegoed voor flowaudits en analyses. De uitrol gaat gefaseerd; mogelijk zie je het pas later deze week.",
+     "verdict": {
+      "relevance": "Middel: raakt iedereen die ChatGPT dagelijks voor CRM-werk gebruikt",
+      "integration": "Geen wijziging in connectors of projecten",
+      "gdpr": "Geen wijziging",
+      "maturity": "Uitrol loopt; limieten nog niet openbaar",
+      "price": "Zelfde abonnementsprijs, maar effectief mogelijk minder zware taken per maand",
+      "impact": "Planning: beeld en deep research bewuster inzetten tot de limieten bekend zijn"
+     },
+     "sources": [
+      {
+       "label": "MLQ.ai: ChatGPT merges Chat and Work",
+       "url": "https://mlq.ai/news/chatgpt-now-merges-chat-and-work-with-one-usage-limit-shared-with-codex/"
+      },
+      {
+       "label": "TokenPost: gedeelde limieten",
+       "url": "https://www.tokenpost.com/news/technology/75079"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Check een A/B-uitslag vóór je de winnaar uitroept",
+     "tags": [
+      "Algemeen",
+      "A/B-testen"
+     ],
+     "evergreen": true,
+     "body": "Na de piekweken liggen er veel A/B-tests met een 'winnaar' die bij nader inzien toeval is. Laat een AI-model (Claude, ChatGPT, Gemini of Copilot, elk betaald of gratis abonnement volstaat) de uitslag beoordelen met een vaste rubric en gestructureerde output. Je geeft alleen geaggregeerde cijfers per variant, dus geen klantdata.\n\nWerkwijze: plak per test de aantallen (ontvangen, kliks, orders, omzet), vraag om een significantieberekening met uitleg en een oordeel in JSON. Laat het model de rekensom ook in code of een spreadsheetformule uitschrijven, zodat je hem kunt narekenen. Vergelijk op orders of omzet per ontvanger, niet op opens: Apple MPP vertekent die. Zo bouw je per klant een testlog op met alleen uitslagen die echt iets zeggen.",
+     "prompt": "Je bent een kritische CRM-analist. Beoordeel deze A/B-test van een e-mailcampagne.\n\nVariant A (onderwerpregel met korting): 24.180 ontvangen, 1.012 kliks, 141 orders, omzet € 9.870\nVariant B (onderwerpregel met productnaam): 24.205 ontvangen, 1.094 kliks, 129 orders, omzet € 9.410\nPrimaire KPI: omzet per ontvanger. Opens tellen niet mee.\n\nStappen:\n1. Bereken per variant klikratio, conversie per ontvanger en omzet per ontvanger.\n2. Toets het verschil in orders per ontvanger met een twee-proportietoets (tweezijdig, alfa 0,05). Toon de formule en schrijf de berekening uit als Python-code die ik zelf kan draaien.\n3. Bepaal hoeveel ontvangers per variant nodig waren om dit verschil met 80% power aan te tonen.\n4. Geef je oordeel volgens deze rubric: 'winnaar' alleen als p < 0,05 op de primaire KPI; 'richting' als p tussen 0,05 en 0,20; anders 'geen verschil'.\n\nAntwoord alleen met JSON:\n{\"kpi\": {...per variant...}, \"p_waarde\": 0.0, \"benodigde_n_per_variant\": 0, \"oordeel\": \"winnaar A|winnaar B|richting A|richting B|geen verschil\", \"uitleg\": \"max 2 zinnen\", \"vervolgtest\": \"één concreet voorstel\"}",
+     "sources": [
+      {
+       "label": "Evan Miller: sample size calculator",
+       "url": "https://www.evanmiller.org/ab-testing/sample-size.html"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: Stripo voor templates buiten je ESP-editor",
+     "tags": [
+      "Stripo",
+      "E-mailontwerp"
+     ],
+     "evergreen": true,
+     "body": "Stripo is een drag-and-drop editor voor HTML-mails met modules, een templatebibliotheek (ruim 1.600 gratis templates) en AI-functies voor tekst, beeld en een template op basis van een prompt. Je bouwt de mail in Stripo en exporteert hem naar je ESP, of als HTML.\n\nWaarom naast je platform: voor een bureau dat voor klanten in Klaviyo, Copernica, Spotler en Deployteq werkt, is één bouwplek met herbruikbare modules per klant handig. Je bouwt een kerstmodule één keer en zet hem in meerdere accounts. Directe ESP-export, onder meer naar Klaviyo, begint vanaf het Basic-plan; staat je platform niet in de lijst, dan gebruik je de HTML-export. Het tegenargument: de dynamische blokken en productfeeds van je ESP blijven daar, dus voor flows met veel personalisatie houd je de native editor aan.",
+     "verdict": {
+      "relevance": "Hoog voor campagneproductie over meerdere platforms",
+      "integration": "Directe export naar onder meer Klaviyo vanaf Basic; anders HTML-export, Zapier en webhook",
+      "gdpr": "Je hoeft geen klantdata in de tool te zetten; check de verwerkersovereenkomst als je testlijsten gebruikt",
+      "maturity": "Volwassen, breed gebruikt",
+      "price": "Free (4 exports p/m), Basic $20, Medium $45 (3 gebruikers), Pro volgens de prijspagina $125 p/m (elders $95: check vóór aanschaf)",
+      "impact": "Schatting: 30-60 minuten per campagne minder bouwtijd bij hergebruik van modules"
+     },
+     "sources": [
+      {
+       "label": "Stripo: prijzen",
+       "url": "https://stripo.email/pricing/"
+      },
+      {
+       "label": "Stripo: wat is Stripo",
+       "url": "https://stripo.email/blog/what-is-stripo-a-complete-guide-to-the-email-design-platform/"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Herbeoordeel vandaag drie december-A/B-tests",
+     "body": "Pak de drie A/B-tests uit de piekweken die als winnaar in je testlog staan. Haal ze door de prompt hierboven en markeer alles met p > 0,05 als 'richting' in plaats van 'winnaar'. Gebruik de uitkomst voor de januariplanning."
+    }
+   ],
+   "quiet": [
+    "Klaviyo, Bloomreach, Spotler, Copernica en Deployteq: geen nieuwe releases of statusupdates gevonden sinds gisteren.",
+    "Deliverability: geen nieuwe eisen van Gmail, Yahoo of Microsoft.",
+    "Digital Omnibus (AVG/cookies): Parlement nog geen standpunt; niets nieuws deze week."
+   ]
+  }
+ },
+ {
   "id": "2026-12-15",
   "data": {
    "date": "2026-12-15",
