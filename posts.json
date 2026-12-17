@@ -1,5 +1,106 @@
 [
  {
+  "id": "2026-12-17",
+  "data": {
+   "date": "2026-12-17",
+   "week": 51,
+   "kind": "day",
+   "title": "AI-assistenten lezen je campagnemail straks als eerste",
+   "tldr": "Bijna een derde van de Amerikaanse consumenten laat een AI-assistent al in de mailbox meekijken, en Google zette zondag een proactieve Gemini-agent live die Gmail bewaakt. Test vandaag of je belangrijkste boodschap een AI-samenvatting overleeft.",
+   "items": [
+    {
+     "section": "trend",
+     "title": "De AI-poortwachter in de inbox wordt echt",
+     "tags": [
+      "Gemini",
+      "Cordial",
+      "Inbox-AI"
+     ],
+     "body": "Een consumentenonderzoek van Cordial en Dynata (oktober, 1.000 Amerikanen) laat zien dat 30,1 procent een AI-assistent of agent toegang geeft tot de persoonlijke mail. Bij Gen Z en millennials is dat rond de 40 procent, bij boomers zo'n 8 procent. 35 procent zegt het nooit te doen. Het onderzoek is ouder, maar wordt nu relevant: Google lanceerde op 14 december een proactieve 'Gemini agent' in de Gemini-app die Gmail en Agenda in de gaten houdt, conceptantwoorden klaarzet en alleen meldt wat volgens hem telt. Die agent is voorlopig alleen beschikbaar in de VS, Canada, Australië en Zuid-Korea; meer landen volgen begin volgend jaar. De AI Inbox in Gmail (zie 8 december) doet iets vergelijkbaars.\n\nVoor klanten: een deel van je lezers ziet straks eerst een samenvatting, niet je hero-banner. Wat in een afbeelding staat of verstopt zit in de voorwaarden, haalt die samenvatting waarschijnlijk niet. Duidelijke onderwerpregels, de kernaanbieding in echte tekst bovenaan, en concrete product- en prijsinformatie worden belangrijker. Geen reden om je designs om te gooien, wel om te checken wat een machine eruit haalt.",
+     "sources": [
+      {
+       "label": "Google: Meet the new Gemini agent",
+       "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+      },
+      {
+       "label": "9to5Google: Gemini agent in de Gemini-app (14 dec)",
+       "url": "https://9to5google.com/2026/12/14/gemini-app-agent/"
+      },
+      {
+       "label": "Agile Brand Guide: Cordial over de AI-augmented inbox",
+       "url": "https://agilebrandguide.com/cordial-navigating-the-ai-augmented-inbox-key-insights-for-marketers/"
+      },
+      {
+       "label": "Practical Ecommerce: Email marketing faces an AI gatekeeper",
+       "url": "https://www.practicalecommerce.com/email-marketing-faces-an-ai-gatekeeper"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Laat Copilot je campagne samenvatten zoals de inbox-AI dat doet",
+     "tags": [
+      "Copilot",
+      "Copy-QA"
+     ],
+     "evergreen": true,
+     "body": "Stuur een testversie van je campagne naar een zakelijke Outlook-mailbox en klik bovenaan de mail op 'Samenvatten' (Copilot in Outlook, werkt in nieuwe Outlook, web, Mac en mobiel). Dat is precies het soort samenvatting dat een AI-assistent van een ontvanger maakt. Vergelijk het met wat je wilde zeggen. Mist de aanbieding, de deadline of de actie? Dan staat die waarschijnlijk alleen in een afbeelding of te diep in de mail.\n\nWil je het scherper, open de mail dan in Copilot Chat en gebruik de prompt hieronder. Je hebt een Microsoft 365 Copilot-licentie nodig voor de samenvatting in Outlook. Gebruik een seedadres of testlijst, nooit een echte klantmail met persoonsgegevens erin. Werkt ook met de Gemini- of ChatGPT-variant, maar Outlook is voor veel klanten de dichtstbijzijnde benadering van een echte inbox.",
+     "prompt": "Je bent de AI-assistent van een drukke consument die deze promotiemail in de inbox heeft gekregen.\n\n1. Vat de mail samen in maximaal twee zinnen, zoals je dat in een inboxoverzicht zou doen.\n2. Noem: de afzender, de aanbieding (wat en hoeveel), de deadline, en de actie die de lezer moet nemen. Schrijf 'niet gevonden' als iets ontbreekt in de tekst.\n3. Zou je deze mail naar voren halen, laten staan of wegfilteren voor iemand die vorige maand een bestelling deed bij dit merk? Leg in één zin uit waarom.\n\nGeef daarna als marketeer:\n4. Welke informatie staat alleen in afbeeldingen of knoppen en zie je dus niet als tekst?\n5. Drie concrete tekstwijzigingen (onderwerpregel, preheader of eerste alinea) zodat punten 1 en 2 compleet zijn.\n\nAntwoord als tabel met kolommen: punt, bevinding, voorstel.",
+     "sources": [
+      {
+       "label": "Microsoft Support: Een e-mailthread samenvatten met Copilot in Outlook",
+       "url": "https://support.microsoft.com/nl-nl/office/summarize-an-email-thread-with-copilot-a79873f2-396b-46dc-b852-7fe5947ab640"
+      },
+      {
+       "label": "Microsoft 365 Copilot release notes",
+       "url": "https://learn.microsoft.com/en-us/copilot/release-notes"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "SendLint: QA tegen de goedgekeurde copy deck",
+     "tags": [
+      "SendLint",
+      "QA en rendering"
+     ],
+     "body": "SendLint lanceerde op 24 november een AI-agent die een gebouwde mail regel voor regel vergelijkt met de goedgekeurde copy deck, de links- en alt-tekstlijst en het goedgekeurde ontwerp (PDF of XD). Volgens de leverancier draait elke ronde 150+ checks in 36 talen: copy, links, beeld, merkregels, toegankelijkheid, metadata en code. Faalt een check, dan stelt de agent een codefix voor en checkt die opnieuw. Een goedgekeurde mail krijgt een certificaat dat aan de exacte HTML hangt.\n\nWaar het past: naast Litmus of Email on Acid, niet in plaats ervan. Die tools testen rendering; SendLint test of de mail is wat de klant heeft goedgekeurd. Dat is precies waar het bij meertalige campagnes en drukke decemberweken misgaat: een oude prijs, een verkeerde link in de Duitse versie. Je uploadt de HTML los, dus het werkt naast elk platform, van Klaviyo tot Deployteq. Een native ESP-koppeling zag ik niet bevestigd. Reviewer-seats zijn gratis, dus een klant kan meekijken en aftekenen.",
+     "verdict": {
+      "relevance": "Hoog voor bureauwerk met klantgoedkeuring en meertalige mails.",
+      "integration": "Losse upload van HTML, copy deck en ontwerp. Geen native koppeling met de klantplatforms bevestigd.",
+      "gdpr": "Leverancier in Toronto; AI via de API van Anthropic, volgens SendLint zonder training op klantdata. EU-dataopslag niet bevestigd, dus geen klantdata in testmails.",
+      "maturity": "Nieuw (lancering eind november), alleen leveranciersmateriaal, geen onafhankelijke reviews gevonden.",
+      "price": "Team 299 dollar per Member-seat per maand (249 bij jaarbetaling) voor 2 klanten en 30 mails per maand; Pro en Enterprise hoger of op aanvraag. Reviewers gratis.",
+      "impact": "Schatting: 15 tot 30 minuten handmatige copycheck per meertalige campagne minder, plus minder correctiemails. Alleen de moeite waard bij veel campagnes per maand, gezien de prijs."
+     },
+     "sources": [
+      {
+       "label": "SendLint",
+       "url": "https://sendlint.com/"
+      },
+      {
+       "label": "SendLint: Security & Privacy",
+       "url": "https://sendlint.com/security"
+      },
+      {
+       "label": "EIN Presswire: lanceringsbericht (24 nov)",
+       "url": "https://www.einnews.com/pr_news/958788139/sendlint-launches-an-ai-agent-that-checks-emails-against-the-copy-deck"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Haal je kerstcampagne vandaag door de samenvattingstest",
+     "body": "Pak de kerst- of eindejaarscampagne die deze week nog live gaat. Stuur een test naar een Outlook-seedadres, laat Copilot (of Gemini) hem samenvatten met de prompt hierboven en noteer of aanbieding, deadline en actie erin staan. Ontbreekt er iets, zet het dan als echte tekst in de preheader of de eerste alinea. Kost een kwartier."
+    }
+   ],
+   "quiet": [
+    "Geen nieuwe releases gevonden bij Klaviyo, Bloomreach, Spotler, Copernica en Deployteq sinds gisteren.",
+    "ChatGPT: geen nieuwe CRM-relevante functies sinds de samenvoeging van Chat en Work."
+   ]
+  }
+ },
+ {
   "id": "2026-12-16",
   "data": {
    "date": "2026-12-16",
