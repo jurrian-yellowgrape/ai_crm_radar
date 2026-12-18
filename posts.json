@@ -1,5 +1,136 @@
 [
  {
+  "id": "2026-12-18",
+  "data": {
+   "date": "2026-12-18",
+   "week": 51,
+   "kind": "day",
+   "title": "Gemini-agent komt naar Workspace, met AVG-haken",
+   "tldr": "Google zet de Gemini-agent sinds 16 december open voor Workspace Business-klanten, maar zonder regionale dataopslag. Klaviyo laat Composer vaste taken op schema draaien, en Zapier-MCP is nog tot 5 januari gratis.",
+   "items": [
+    {
+     "section": "ai",
+     "title": "Gemini-agent in Workspace Business: opt-in door de beheerder",
+     "tags": [
+      "Gemini",
+      "Google Workspace",
+      "Agents"
+     ],
+     "body": "Bestaande klanten op Business Starter, Standard en Plus kunnen de Gemini-agent sinds 16 december aanzetten; de uitrol loopt door tot in januari. Starter krijgt hem alleen op web en mobiel, Standard en Plus ook in Gmail, Docs, Drive en Agenda, met hogere limieten. De super-admin zet hem aan via AI en agents > Instellingen > Gemini for business, en dat geldt meteen voor de hele organisatie, niet per licentie.\n\nLet op: Google's eigen pagina over de agentfuncties zegt dat regionale opslag en verwerking (Data Regions) daarvoor nog niet worden ondersteund. Wat de agent uit je mailbox of Drive haalt, kan dus buiten de EU verwerkt worden. Zet hem niet aan voordat je weet welke klantdata in die mailboxen en mappen staat.",
+     "verdict": {
+      "relevance": "Middel: handig voor rapportage en briefings, maar raakt je ESP niet direct.",
+      "integration": "Alleen Google Workspace; geen koppeling met de klantplatforms.",
+      "gdpr": "Geen Data Regions voor de agentfuncties. Niet aanzetten op accounts met klant-exports zonder afspraak met je privacy-officer.",
+      "maturity": "Net uitgerold; Google spreekt van een gefaseerde uitrol tot januari.",
+      "price": "Inbegrepen in de Business-abonnementen; geen meerprijs genoemd.",
+      "impact": "Onzeker. Pas na een test van een week te beoordelen."
+     },
+     "sources": [
+      {
+       "label": "Google Workspace Updates: Gemini agent voor Business-abonnementen",
+       "url": "https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html"
+      },
+      {
+       "label": "Google: About the beta, personal and coworker agent features (Data Regions)",
+       "url": "https://knowledge.workspace.google.com/p/gemini-agent-beta"
+      },
+      {
+       "label": "TechRepublic: wat verandert er als je opt-in doet",
+       "url": "https://www.techrepublic.com/article/news-google-workspace-gemini-agent-controls/"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Reviews en enquêtes labelen met de AI-functie in Google Sheets",
+     "tags": [
+      "Gemini",
+      "Segmentatie"
+     ],
+     "evergreen": true,
+     "body": "Open antwoorden uit een NPS-enquête of reviewexport blijven vaak liggen omdat niemand ze leest. Met de AI-functie in Google Sheets label je ze per rij: thema, sentiment en een vervolgactie. Die labels zet je terug in je ESP als profieleigenschap en gebruik je in segmenten, bijvoorbeeld een herstelflow voor 'levering te laat' of een reviewverzoek alleen voor positieve klanten.\n\nZo werkt het: zet de antwoordtekst in kolom B en typ in kolom C de formule hieronder; trek hem naar beneden. Gebruik een vaste lijst labels, anders verzint Gemini er per rij nieuwe. Controleer de eerste 30 rijen met de hand en pas de labellijst aan voor je de rest laat lopen.\n\nJe hebt Workspace Business Standard of Plus nodig (5.000 AI-celgeneraties per maand); Business Starter heeft geen toegang. Per keer worden maximaal 350 cellen gegenereerd, dus werk in blokken. AVG: haal namen, e-mailadressen en ordernummers eruit vóór je de tekst in Sheets zet en werk met een eigen klant-ID, die je later weer koppelt.",
+     "prompt": "In C2 (sentiment en thema):\n=AI(\"Lees deze klantreactie van een Nederlandse webshop. Kies precies één thema uit: levering, prijs, productkwaliteit, maat/pasvorm, klantenservice, retour, overig. Kies het sentiment uit: positief, neutraal, negatief. Antwoord alleen als: thema | sentiment. Geen uitleg.\", B2)\n\nIn D2 (vervolgactie):\n=AI(\"Op basis van deze klantreactie: welke ene e-mailactie past het best? Kies uit: reviewverzoek, herstelmail, maatadvies, geen actie. Antwoord met alleen die woorden.\", B2)\n\nDaarna:\n1. Splits C met Data > Tekst splitsen op '|'.\n2. Maak een draaitabel: aantal per thema en sentiment. Dat is je maandrapport.\n3. Exporteer klant-ID + thema + actie als CSV en importeer als profieleigenschap in Klaviyo, Spotler of Copernica.\n4. Bouw één segment: actie = herstelmail en laatste bestelling < 30 dagen.",
+     "sources": [
+      {
+       "label": "Google Help: Use the AI function in Google Sheets",
+       "url": "https://support.google.com/docs/answer/15877199?hl=en"
+      },
+      {
+       "label": "Google Workspace Help: About AI usage limits",
+       "url": "https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/about-ai-usage-limits?hl=en"
+      },
+      {
+       "label": "Workspace Updates: Fill with Gemini in 11 extra talen, waaronder Nederlands (juli)",
+       "url": "https://workspaceupdates.googleblog.com/2026/07/fill-with-gemini-in-sheets-now-available-in-11-additional-languages.html"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Zapier: laat Claude of ChatGPT de koppeling bouwen",
+     "tags": [
+      "Zapier",
+      "Automatisering"
+     ],
+     "body": "Sinds 1 december kunnen AI-agents in Claude, ChatGPT en Cursor via Zapier MCP zelf een Zap bouwen, uitrollen en repareren (public beta, 'Next Gen Zaps'). Je beschrijft in de chat wat er moet gebeuren; Zapier voert het daarna uit, met monitoring en foutafhandeling, ook als de chat dicht is. Bestaande Zaps blijven gewoon draaien. Ouder nieuws, maar nu relevant: MCP-aanroepen zijn gratis tot 5 januari (daarna één task per aanroep) en gratis accounts krijgen tot 31 december een Professional-proef.\n\nWaar het past: de kleine klusjes tussen systemen die nu handwerk zijn. Denk aan Kiyoh- of Trustpilot-reviews naar een Google Sheet, een Typeform-aanmelding naar Spotler Mail+, of een melding in Slack als een Klaviyo-flow stopt. Voor Bloomreach, Copernica en Deployteq vond ik geen Zapier-app; daar heb je webhooks nodig.",
+     "verdict": {
+      "relevance": "Middel tot hoog voor bureauwerk met veel kleine koppelingen.",
+      "integration": "Klaviyo en Spotler Mail+ staan in Zapier; Bloomreach, Copernica en Deployteq niet gevonden (webhooks). Werkt via MCP met Claude en ChatGPT.",
+      "gdpr": "Data staat bij AWS in de VS; geen EU-only optie. Valt onder het EU-VS Data Privacy Framework en de DPA. Stuur alleen noodzakelijke velden door.",
+      "maturity": "Zapier zelf is volwassen; de agent-functie is public beta.",
+      "price": "Free: 100 tasks per maand. Professional vanaf 19,99 dollar per maand (jaarbetaling) voor 750 tasks. MCP gratis tot 5 januari.",
+      "impact": "Schatting: een eenvoudige koppeling in 15 minuten in plaats van een uur klikken, mits je de stappen controleert. Winst zit in de vele kleine klussen."
+     },
+     "sources": [
+      {
+       "label": "PR Newswire: Zapier opent public beta van agent-built Zaps (1 dec)",
+       "url": "https://www.prnewswire.com/news-releases/zapier-opens-public-beta-of-zaps-built-and-maintained-by-ai-agents-302953924.html"
+      },
+      {
+       "label": "Zapier: Plans & Pricing",
+       "url": "https://zapier.com/pricing"
+      },
+      {
+       "label": "Zapier: Data Privacy Overview",
+       "url": "https://zapier.com/legal/data-privacy"
+      },
+      {
+       "label": "Zapier: Spotler Mail+ integrations",
+       "url": "https://zapier.com/apps/spotler/integrations"
+      }
+     ]
+    },
+    {
+     "section": "platform",
+     "title": "Klaviyo",
+     "body": "16 december: 'Routines' in Composer. Je laat terugkerende taken op schema draaien, zoals een prestatierapport, flowcheck of campagne-QA, ook als je niet ingelogd bent. Composer publiceert of verstuurt niets zelf. Volgens dezelfde releasenotes kunnen flows nu content personaliseren per RFM-groep; dat zag ik nog niet op Klaviyo's eigen site bevestigd.",
+     "sources": [
+      {
+       "label": "Releasebot: Klaviyo release notes december",
+       "url": "https://releasebot.io/updates/klaviyo"
+      },
+      {
+       "label": "Klaviyo: Skills in Composer (combineren met terugkerende taken)",
+       "url": "https://www.klaviyo.com/composer/skills"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Zet één handmatige export om in een Zap vóór 5 januari",
+     "body": "Kies één wekelijkse handklus, bijvoorbeeld nieuwe reviews of formulieraanmeldingen naar een sheet of naar Spotler. Laat Claude of ChatGPT hem via Zapier MCP bouwen, controleer elke stap en de velden die meegaan, en laat hem een week draaien. De MCP-aanroepen kosten tot 5 januari niets."
+    }
+   ],
+   "quiet": [
+    "Claude Duet ging op 17 december standaard aan voor Team-plannen, maar niet in de EER, het VK en Zwitserland. Voor Nederlandse accounts verandert er dus nog niets.",
+    "Bloomreach, Spotler, Copernica en Deployteq: geen nieuwe releases of nieuws gevonden sinds gisteren.",
+    "Omnisend: van het Q4-webinar van 17 december vond ik nog geen samenvatting of opname.",
+    "Digital Omnibus: geen nieuwe stap; de commissiestemming in het Parlement wordt pas begin 2027 verwacht.",
+    "Gmail, Yahoo, Microsoft: geen nieuwe afzendereisen."
+   ]
+  }
+ },
+ {
   "id": "2026-12-17",
   "data": {
    "date": "2026-12-17",
