@@ -1,5 +1,209 @@
 [
  {
+  "id": "2026-12-21",
+  "data": {
+   "date": "2026-12-21",
+   "week": 52,
+   "kind": "week",
+   "title": "ChatGPT krijgt een marketingplugin, met schrijfrechten in je ESP",
+   "tldr": "OpenAI lanceerde op 18 december ChatGPT for Marketing: één plugin die brandguides, eerdere campagnes en zo'n 48 tools koppelt, van HubSpot tot Mailchimp. Tegelijk lekte bij Yotpo klantdata van retailers weg, het derde leveranciersincident in een maand. Deze week: zet schrijfacties op 'altijd vragen' en laat een tweede model elke AI-draft toetsen voordat die in je ESP belandt.",
+   "items": [
+    {
+     "section": "feature",
+     "title": "ChatGPT for Marketing: plannen, maken en meten in één plugin",
+     "tags": [
+      "ChatGPT",
+      "OpenAI",
+      "Connectors"
+     ],
+     "body": "Sinds 18 december rolt OpenAI een Marketing-plugin uit voor Plus, Pro, Business, Enterprise en Edu, op web en macOS. Je installeert de plugin, koppelt je tools en legt in een marketing-Space je merkidentiteit vast: brandguide, tone of voice, templates, onderzoek en eerdere campagnes. Daarna kan ChatGPT een campagne plannen, copy en beelden maken (Canva en Figma zijn gekoppeld) en resultaten terughalen.\n\nOpenAI noemt zo'n 48 partnertools, waaronder HubSpot, Mailchimp, Adobe, Shopify, Notion en Slack. Volgens launch-coverage kan hij drafts klaarzetten in HubSpot, ActiveCampaign en Salesforce Marketing Cloud. Klaviyo, Spotler, Copernica, Deployteq en Bloomreach staan niet in de berichtgeving als partner; Klaviyo heeft wel een eigen app in ChatGPT die je ernaast kunt gebruiken.\n\nHoe je het morgen inzet: begin met de Space, niet met de koppelingen. Zet daar per klant de brandguide en de vijf best presterende mails van dit jaar in. Laat hem eerst alleen briefings en planningen maken. Schrijfacties naar een ESP pas aanzetten als de draft-route getest is, en dan op 'altijd vragen'. In Business-workspaces staan schrijfacties standaard uit tot een beheerder ze aanzet; laat dat zo tot je een reviewstap hebt (zie de techniek hieronder).",
+     "prompt": "In de marketing-Space van klant X:\n\n'Plan de januari-campagnekalender voor [klant], een Nederlandse webshop in [categorie]. Gebruik de brandguide en de vijf mails uit de map Best presterend 2026 als stijlvoorbeeld.\nLever een tabel met per campagne: datum, doel (omzet, reactivatie, lijstgroei), segment, onderwerpregel A en B, preheader, kernboodschap in één zin, en welk product of welke categorie centraal staat.\nHoud rekening met: uitverkoop t/m 31 januari, geen kortingen boven 30%, geen claims over levertijd.\nMaak nog geen drafts aan in een gekoppelde tool.'\n\nDaarna: laat het team de tabel goedkeuren, en pas dan per campagne een draft maken.",
+     "verdict": {
+      "relevance": "Hoog voor campagneplanning en copy; de klantplatforms zelf zitten (nog) niet in de partnerlijst.",
+      "integration": "Native voor HubSpot, Mailchimp, Salesforce Marketing Cloud en ActiveCampaign volgens coverage. Klaviyo via de eigen Klaviyo-app in ChatGPT. Spotler, Copernica, Deployteq en Bloomreach: alleen via export of eigen MCP.",
+      "gdpr": "Niet bevestigd of de plugin in de EER beschikbaar is; OpenAI zegt dat beschikbaarheid per regio en integratie verschilt. Geen klantprofielen of exports in de Space zetten; brandmateriaal en geaggregeerde resultaten wel.",
+      "maturity": "Net gelanceerd, geen eligibility-lijst per abonnement en geen regionaal schema gepubliceerd.",
+      "price": "Geen aparte prijs; zit in de genoemde ChatGPT-abonnementen.",
+      "impact": "Geschat 1 à 2 uur per klant per maand op campagneplanning en eerste drafts, mits de Space goed gevuld is. Daalt naar nul als je alle output alsnog herschrijft."
+     },
+     "sources": [
+      {
+       "label": "OpenAI: Market beyond your means",
+       "url": "https://openai.com/index/market-beyond-your-means/"
+      },
+      {
+       "label": "FourWeekMBA: ChatGPT for Marketing koppelt 48 tools",
+       "url": "https://fourweekmba.com/ai-chatgpt-for-marketing-plugs-into-48-tools-4-of-them-adobe/"
+      },
+      {
+       "label": "Beri: zet schrijfacties op 'altijd vragen'",
+       "url": "https://www.beri.net/article/openai-chatgpt-for-marketing-plugin-50-connectors-hubspot-salesforce-marketing-cloud-mailchimp-adobe-no-pricing-plus-pro-business-enterprise-connector-permissions-brand-review-checklist"
+      },
+      {
+       "label": "OpenAI Help: ChatGPT Business release notes",
+       "url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Laat Claude elke AI-draft toetsen met een vaste rubric",
+     "tags": [
+      "Claude",
+      "Copy-QA"
+     ],
+     "evergreen": true,
+     "body": "Als ChatGPT, Composer of een andere agent drafts maakt, wil je niet dat hetzelfde model ook beoordeelt of ze goed zijn. Een tweede model met een vaste rubric vangt de fouten die de schrijver mist: verkeerde kortingsclaims, toon die afwijkt, ontbrekende uitschrijflink, een CTA die niet bij het segment past.\n\nZo werkt het: maak in Claude een Project per klant. Zet de brandguide en een korte lijst harde regels (verboden claims, kortingsplafond, aanspreekvorm) in de projectkennis. Plak de rubric hieronder in de projectinstructies. Elke draft plak je erin en je krijgt een score per criterium plus een lijst concrete aanpassingen terug, als JSON zodat je de uitslag kunt bijhouden in een sheet.\n\nProjects werken ook op Free (max. vijf projecten); met Pro of hoger past er meer projectkennis in. AVG: draft-copy en brandguide zijn geen persoonsgegevens, maar haal gepersonaliseerde voorbeelden (namen, ordernummers in testmails) eruit vóór je plakt.",
+     "prompt": "Projectinstructie:\n'Je bent de eindredacteur van [klant]. Beoordeel elke e-mail die ik plak met deze rubric. Geef per criterium een score 1-3 (1 = moet aangepast, 3 = goed) en citeer de zin waar het om gaat.\n1. Toon: past bij de brandguide (je/u, humor, zinslengte).\n2. Claims: geen korting boven 30%, geen levertijdbelofte, geen \"gratis\" zonder voorwaarden.\n3. Segmentfit: de boodschap past bij het opgegeven segment.\n4. Onderwerpregel en preheader: samen max. 90 tekens, vullen elkaar aan, geen herhaling.\n5. CTA: één primaire actie, boven de vouw.\n6. Verplicht: afzender herkenbaar, uitschrijflink en adres genoemd.\nAntwoord alleen als JSON: {\"scores\": {\"toon\": n, ...}, \"blokkerend\": [\"...\"], \"verbeteringen\": [\"...\"], \"oordeel\": \"versturen\" | \"aanpassen\"}.\nAls een criterium 1 scoort, is het oordeel altijd \"aanpassen\".'\n\nPer draft:\n'Segment: klanten die 90-180 dagen niet kochten. Draft:\n[plak onderwerpregel, preheader en body]'",
+     "sources": [
+      {
+       "label": "Anthropic Help: What are projects?",
+       "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "Claude: e-mails schrijven en taken starten met je stem",
+     "tags": [
+      "Claude",
+      "Anthropic",
+      "Spraak"
+     ],
+     "body": "Sinds 17 december kun je in de Claude-desktopapp (Mac, Windows, Linux) met Quick Write in vrijwel elke app tekst dicteren en laten herschrijven; dat is beta en alleen voor Free, Pro, Max en Ultra, niet voor Team of Enterprise. Voice mode kan nu ook taken uitvoeren terwijl je doorpraat, in 50 talen. Handig voor snel een briefing inspreken na een klantcall; voor productiecopy blijft typen en reviewen sneller.",
+     "verdict": {
+      "relevance": "Laag tot middel: vooral voor briefings en notities.",
+      "integration": "Werkt in andere apps via de desktop-app; geen ESP-koppeling.",
+      "gdpr": "Niet op Team/Enterprise, dus valt buiten je zakelijke afspraken met Anthropic als je een persoonlijk account gebruikt. Geen klantgesprekken dicteren.",
+      "maturity": "Beta.",
+      "price": "Inbegrepen in Free, Pro, Max en Ultra.",
+      "impact": "Klein; minuten per briefing."
+     },
+     "sources": [
+      {
+       "label": "TechCrunch: Claude laat je taken starten en e-mails schrijven met je stem",
+       "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/"
+      },
+      {
+       "label": "PYMNTS: dictatie en live vertaling in Claude",
+       "url": "https://www.pymnts.com/news/artificial-intelligence/2026/anthropic-adds-dictation-live-translation-features-claude/"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "ChatGPT Business: beheerder bepaalt welke plugins automatisch inloggen",
+     "tags": [
+      "ChatGPT",
+      "OpenAI",
+      "Beheer"
+     ],
+     "body": "Op 17 december kreeg ChatGPT Business (wereldwijd) en Enterprise/Edu een beta van Managed Authorization voor plugins. Beheerders kunnen per plugin automatische aanmelding en standaardinstallatie instellen. Relevant naast de Marketing-plugin: zo bepaal jij als bureau welke ESP- en CRM-koppelingen collega's krijgen, in plaats van dat iedereen zelf inlogt met eigen rechten.",
+     "verdict": {
+      "relevance": "Middel: vooral voor wie ChatGPT Business als bureau gebruikt.",
+      "integration": "Geldt voor ondersteunde plugins; welke dat precies zijn, staat niet in de berichtgeving.",
+      "gdpr": "Positief: centrale controle over wie met welke klantaccount koppelt.",
+      "maturity": "Beta.",
+      "price": "Inbegrepen in Business en Enterprise.",
+      "impact": "Minder losse koppelingen met persoonlijke tokens; lastig in uren uit te drukken."
+     },
+     "sources": [
+      {
+       "label": "OpenAI Help: ChatGPT Business release notes",
+       "url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes"
+      },
+      {
+       "label": "OpenAI Help: ChatGPT Enterprise en Edu release notes",
+       "url": "https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: Litmus voor QA in de januaridrukte",
+     "tags": [
+      "Litmus",
+      "QA en rendering"
+     ],
+     "evergreen": true,
+     "body": "Litmus toont hoe je mail eruitziet in tientallen e-mailclients en apparaten, controleert links, afbeeldingen, alt-teksten en toegankelijkheid vóór verzending, en draait seedtests op inboxplaatsing. Sinds februari 2026 zitten onbeperkte seedtests, pre-send QA-checks en e-mailmonitoring in de abonnementen, zonder limiet op het aantal seats.\n\nWaarom naast je ESP: de previews in Klaviyo, Spotler of Copernica dekken niet alle Outlook-versies en dark mode-varianten. Juist nu, met AI-drafts uit ChatGPT of Composer, wil je een technische check die los staat van wie de mail schreef. Gebruik hem voor nieuwe templates en voor de eerste mail van elke januaricampagne; voor routinecampagnes in bestaande templates is het overkill.\n\nPrijs: Litmus' eigen vergelijkingspagina noemt Core op $500 per maand (of $417 per maand bij jaarbetaling) met 5 gebruikers en 2.000 previews per maand. Oudere pagina's noemen lagere instapprijzen; check litmus.com/pricing voor je offerte maakt.",
+     "verdict": {
+      "relevance": "Hoog voor bureaus die templates bouwen voor meerdere klanten.",
+      "integration": "Directe integraties met onder meer Salesforce Marketing Cloud en HubSpot; voor Klaviyo, Spotler en Copernica stuur je een testmail naar het Litmus-adres.",
+      "gdpr": "Amerikaanse leverancier; verwerkt alleen testmails. Gebruik testprofielen, geen echte klantdata.",
+      "maturity": "Volwassen, marktstandaard voor rendertests.",
+      "price": "Core $500/maand of $417/maand jaarlijks volgens Litmus; actuele prijslijst niet bevestigd.",
+      "impact": "Voorkomt de dure fout: één kapotte template in Outlook kost meer dan een maand Litmus. Scheelt 15-30 minuten handmatig testen per nieuwe template."
+     },
+     "sources": [
+      {
+       "label": "Litmus: Product updates",
+       "url": "https://www.litmus.com/product-updates"
+      },
+      {
+       "label": "Litmus vs Email on Acid (prijs Core)",
+       "url": "https://www.litmus.com/litmus-vs-email-on-acid"
+      }
+     ]
+    },
+    {
+     "section": "platform",
+     "title": "Klaviyo",
+     "body": "Composer werkt nu in Shopify Sidekick: je maakt of wijzigt campagnes, flows en formulieren vanuit Shopify, Composer zet de wijziging klaar ter goedkeuring (16 december). Customer Agent beantwoordt nu ook Instagram-DM's, met overdracht naar Helpdesk, Gorgias of Zendesk (17 december).",
+     "sources": [
+      {
+       "label": "Klaviyo: What's new",
+       "url": "https://www.klaviyo.com/whats-new"
+      }
+     ]
+    },
+    {
+     "section": "trend",
+     "title": "Yotpo-lek: klantdata van retailers buitgemaakt",
+     "body": "Yotpo, de leverancier van reviews, loyalty en sms, ontdekte op 10 december ongeautoriseerde toegang en meldt sinds 14 december dat die is ingedamd. Volgens berichtgeving zijn namen, e-mailadressen, telefoonnummers en ordergegevens van shoppers buitgemaakt; betaal- en adresgegevens niet. Getroffen zijn onder meer Kathmandu, David Jones, Barnes & Noble en Liverpool FC. Wie de aanvaller is en hoe die binnenkwam, is niet bekend. Yotpo adviseert klanten hun API-secret en Loyalty API-key te roteren.\n\nVoor klanten: na Deployteq en de (onbevestigde) n0n-claims rond Bloomreach is dit de derde keer in een maand dat een schakel in de CRM-stack geraakt wordt. Gebruikt een klant Yotpo: roteer vandaag de sleutels, ook als de klant geen melding kreeg, en controleer of Yotpo als verwerker in het register staat. Let de komende weken extra op phishing die zich voordoet als ordermail: met gestolen ordergegevens zijn die geloofwaardig. Een korte waarschuwing in de servicemail of FAQ kan klachten voorkomen.",
+     "sources": [
+      {
+       "label": "ABC News: Yotpo-lek raakt grote retailers",
+       "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614"
+      },
+      {
+       "label": "Ecomwire: roteer je Yotpo API-secret en Loyalty API-key",
+       "url": "https://www.ecomwire.co.uk/story/yotpo-security-update-suspicious-messages"
+      },
+      {
+       "label": "SBS: waarom retailers Yotpo noemen in hun lekmeldingen",
+       "url": "https://www.sbs.com.au/news/article/what-is-yotpo-australia-data-breaches/l9n34vacd"
+      }
+     ]
+    },
+    {
+     "section": "trend",
+     "title": "Digital Omnibus: cookieregels schuiven door naar 2027",
+     "body": "Het Europees Parlement heeft half december nog geen standpunt over de Digital Omnibus; de commissiestemming staat open en een plenaire stemming wordt niet vóór begin 2027 verwacht. De Raad koos in oktober al om de cookieregels in de ePrivacy-richtlijn te houden in plaats van ze naar de AVG te verhuizen, en schrapte het voorstel voor automatische toestemmingssignalen uit de browser. Pas na het Parlementsstandpunt beginnen de onderhandelingen.\n\nVoor klanten: er verandert in 2027 voorlopig niets aan toestemming voor cookies en tracking-pixels. Plan geen trackingwijzigingen of nieuwe meetopzet op basis van de Omnibus. Wie op lagere consent-drempels rekende voor open- en klikmeting: reken voor heel 2027 met de huidige regels.",
+     "sources": [
+      {
+       "label": "Inside Global Tech (Covington): Digital Omnibus, wat te volgen in 2027",
+       "url": "https://www.insideglobaltech.com/2026/12/17/the-eu-digital-omnibus-key-issues-to-watch-in-2027/"
+      },
+      {
+       "label": "Law and Technology: het Raadsmandaat over AVG en cookies",
+       "url": "https://lawandtechnology.eu/en/digital-omnibus-council-mandate-personal-data-cookies-incidents/"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Twee checks vóór de kerstweek",
+     "body": "1. Loop je klantenlijst na op Yotpo. Roteer bij elke klant die het gebruikt de API-secret en Loyalty API-key en vervang ze in de koppeling met de ESP. Tien minuten per klant.\n\n2. Neem één januaricampagne die al als AI-draft klaarstaat en haal hem door de Claude-rubric. Noteer hoeveel blokkerende punten hij vindt. Zijn het er nul in drie drafts, dan is de rubric te soepel; zijn het er steeds meer dan drie, dan moet de brief aan de schrijvende AI beter."
+    }
+   ],
+   "quiet": [
+    "Spotler, Copernica en Deployteq: geen nieuwe releases gevonden deze week.",
+    "Bloomreach: alleen een blog over Loomi; geen productnieuws en nog altijd geen bevestiging rond de n0n-claims."
+   ]
+  }
+ },
+ {
   "id": "2026-12-18",
   "data": {
    "date": "2026-12-18",
