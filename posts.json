@@ -1,5 +1,147 @@
 [
  {
+  "id": "2026-12-22",
+  "data": {
+   "date": "2026-12-22",
+   "week": 52,
+   "kind": "day",
+   "title": "Yotpo-lek raakt nu ook Nederlandse webshops",
+   "tldr": "IKEA, Kamera Express en Dekbed Discounter waarschuwen klanten na het lek bij reviewdienst Yotpo. Check vandaag of je klanten geraakt zijn. Verder: het Amsterdamse Sero gaat e-mail versturen vanuit zijn CDP, en Claude kreeg gisteren twee nieuwe modellen.",
+   "items": [
+    {
+     "section": "trend",
+     "title": "Yotpo-lek: ook IKEA, Kamera Express en Dekbed Discounter",
+     "tags": [
+      "Yotpo",
+      "Reviews",
+      "Datalek"
+     ],
+     "body": "Gisteren schreven we over het lek bij Yotpo, met vooral buitenlandse namen. Inmiddels melden Nederlandse media ook IKEA, Kamera Express, Dekbed Discounter, XXL Nutrition, Cloudpillo en marlies|dekkers. Bij IKEA gaat het om klanten die in 2024 of eerder een review plaatsten. Buitgemaakt zijn namen, e-mailadressen, telefoonnummers en bestelgegevens. Aanvulling op gisteren: Dekbed Discounter noemt ook adressen. Wachtwoorden en betaalgegevens zijn volgens de bedrijven niet geraakt.\n\nVolgens de berichtgeving kregen getroffen winkels op 12 december een overzicht van de gestolen gegevens. Sinds 17 december is inloggen met MFA verplicht voor alle Yotpo-klanten. Hoe de aanvallers binnenkwamen, is niet bekendgemaakt.\n\nVoor klanten: ook wie Yotpo allang niet meer gebruikt, kan geraakt zijn, want het gaat deels om oude reviews. De webshop is verantwoordelijk voor de afweging om te melden, niet Yotpo. Voor een melding bij de Autoriteit Persoonsgegevens geldt 72 uur na ontdekking. Is dat nog niet beoordeeld, schakel dan vandaag de privacyverantwoordelijke of jurist van de klant in. Jij kunt helpen met de klantmail; zie de techniek hieronder.",
+     "sources": [
+      {
+       "label": "Ghacks NL: Yotpo-lek raakt IKEA, Kamera Express en andere webwinkels",
+       "url": "https://www.ghacks.net/nl/2026/12/19/datalek-yotpo-ikea-kamera-express/"
+      },
+      {
+       "label": "Wonen360: ook Dekbed Discounter en Cloudpillo",
+       "url": "https://www.wonen360.nl/article/9904490/datalek-bij-reviewplatform-raakt-ikea-dekbed-discounter-en-cloudpillo/"
+      },
+      {
+       "label": "Yotpo: notice of security incident",
+       "url": "https://www.yotpo.com/blog/notice-of-security-incident.md"
+      },
+      {
+       "label": "EDPB: wanneer moet je een datalek melden",
+       "url": "https://edpb.europa.eu/sme-data-protection-guide/data-breaches_nl"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Een gevoelige klantmail schrijven in vier losse stappen",
+     "tags": [
+      "Algemeen",
+      "Prompt chaining",
+      "Servicemail"
+     ],
+     "evergreen": true,
+     "body": "Vraag je een AI in één keer om een datalekmail, dan krijg je een vlotte tekst met aannames erin. Knip de taak op: eerst feiten, dan schrijven, dan controleren, dan herschrijven. Je leest elke tussenstap en houdt fouten tegen voordat ze doorwerken. Dit heet prompt chaining, en het werkt in Claude, ChatGPT, Gemini en Copilot.\n\nDoe stap 3 in een nieuw gesprek. Dan ziet de controleur alleen de feitenlijst en de mail, niet de redenering van de schrijver. De aanpak werkt ook voor prijswijzigingen, terugroepacties en leveringsproblemen.\n\nAVG: plak alleen de melding van de leverancier en feiten over het incident. Geen getroffen adressen of orderregels. De definitieve tekst gaat altijd langs de jurist of privacyverantwoordelijke van de klant.",
+     "prompt": "Stap 1, feiten:\n'Hieronder staat de melding van onze leverancier. Maak een tabel met: feit, letterlijk citaat, status (bevestigd / onbekend). Vul niets aan. Sluit af met de vragen die nog openstaan.\n[plak melding]'\n\nLees de tabel na en corrigeer hem.\n\nStap 2, schrijven:\n'Schrijf op basis van alleen de bevestigde feiten een servicemail aan klanten van [webshop]. Max. 180 woorden, je-vorm, B1-Nederlands. Volgorde: wat is er gebeurd, welke gegevens, wat zijn de mogelijke gevolgen, wat doen wij, wat kun jij doen, contactpunt. Geen promotie, geen \"wij nemen privacy zeer serieus\". Geef ook een onderwerpregel die direct zegt waar het over gaat.\n[plak tabel]'\n\nStap 3, controleren (nieuw gesprek):\n'Vergelijk deze mail met de feitentabel. Noem elke zin die niet door een bevestigd feit wordt gedekt, elke zin die het lek kleiner maakt dan het is, en elk ontbrekend onderdeel. Citeer de zin. Herschrijf nog niets.\n[plak tabel en mail]'\n\nStap 4, herschrijven (gesprek van stap 2):\n'Verwerk alleen deze punten en laat de rest staan.\n[plak de punten die je overneemt]'",
+     "sources": [
+      {
+       "label": "Anthropic: prompting best practices, onderdeel 'Chain complex prompts'",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+       "label": "EDPB: datalekken, gids voor het mkb",
+       "url": "https://edpb.europa.eu/sme-data-protection-guide/data-breaches_nl"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Sero: Nederlandse CDP verstuurt nu ook e-mail",
+     "tags": [
+      "Sero",
+      "CDP",
+      "ESP"
+     ],
+     "body": "Het Amsterdamse Sero heeft een e-mailmodule aan zijn CDP toegevoegd, meldt Emerce op 21 december. Je bouwt mails met blokken of code, plant nieuwsbrieven, draait A/B-tests en zet journeys op. De verzending loopt via Copernica. Sero mikt daarmee op klanten van onder meer Klaviyo, Mailchimp en Copernica zelf.\n\nWanneer kijk je ernaar: bij een webshop die een losse CDP overweegt en data en verzending het liefst in de EU houdt. Je kunt Sero ook als CDP naast je huidige platform zetten, want er zijn koppelingen met onder meer Klaviyo, Copernica en Deployteq. Voor overstappen is het te vroeg: de module is net live. Vraag in een demo naar flowmigratie, rapportage per mailboxprovider en wie deliverabilityproblemen oplost, Sero of Copernica.",
+     "verdict": {
+      "relevance": "Middel: interessant voor nieuwe CDP-trajecten, geen reden om een goed draaiende ESP te vervangen.",
+      "integration": "Volgens Sero: Shopify, Magento en WooCommerce, plus Klaviyo, Copernica, Deployteq en ActiveCampaign.",
+      "gdpr": "Volgens Sero servers in Duitsland en Nederland. ISO-certificering loopt nog. Neem Copernica als subverwerker mee in de verwerkersovereenkomst.",
+      "maturity": "E-mailmodule deze week live; nog geen onafhankelijke ervaringen gevonden.",
+      "price": "CDP vanaf €899 per maand tot 100.000 sessies volgens de productpagina. De homepage noemt €399 als instap voor losse tools. Of e-mail is inbegrepen, is niet bevestigd.",
+      "impact": "Mogelijk één koppeling en één leverancier minder. Tijdwinst is nog niet te onderbouwen."
+     },
+     "sources": [
+      {
+       "label": "Emerce: Sero voegt e-mailplatform toe aan CDP",
+       "url": "https://www.emerce.nl/nieuws/sero-voegt-emailplatform-toe-cdp"
+      },
+      {
+       "label": "Sero CDP: functies, hosting en prijzen",
+       "url": "https://sero.tech/en/cdp"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "Claude Opus 5.6 en Sonnet 5.6: check je automatiseringen",
+     "tags": [
+      "Claude",
+      "Anthropic",
+      "Modellen"
+     ],
+     "body": "Anthropic bracht gisteren Opus 5.6 en Sonnet 5.6 uit. Beide zitten in alle betaalde abonnementen; Sonnet 5.6 is de standaard voor gratis gebruikers. In de chat hoef je niets te doen. Test wel je vaste prompts opnieuw voordat je een oordeel velt.\n\nBouw je via de API, bijvoorbeeld in n8n of Make? Let dan op: de nieuwe modellen garanderen niet meer dat JSON-uitvoer aan je schema voldoet. Voeg vóór de stap naar je ESP een controle toe, met een foutroute. Wissel het model pas daarna.",
+     "verdict": {
+      "relevance": "Middel in de chat, hoog als je Claude in automatiseringen gebruikt.",
+      "integration": "Claude-apps, API, AWS, Google Cloud en Microsoft Foundry.",
+      "gdpr": "Opus 5.6 vereist via de API standaard 30 dagen dataopslag. Heb je zero data retention afgesproken, check dan eerst of je in aanmerking komt.",
+      "maturity": "Algemeen beschikbaar, maar één dag oud.",
+      "price": "API gelijk aan de voorgangers: Opus $4/$20 en Sonnet $2/$10 per miljoen tokens in/uit. Op veel betaalde abonnementen tot 3 januari maximaal dubbel gebruik.",
+      "impact": "Nog geen CRM-specifieke cijfers. De schemacontrole voorkomt lege of verkeerde velden in je ESP."
+     },
+     "sources": [
+      {
+       "label": "Anthropic: Claude Opus 5.6 en Sonnet 5.6",
+       "url": "https://www.anthropic.com/news/claude-opus-5-6"
+      },
+      {
+       "label": "Claude Docs: structured outputs op nieuwere modellen",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models"
+      },
+      {
+       "label": "Claude Docs: dataopslag per model",
+       "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+      }
+     ]
+    },
+    {
+     "section": "platform",
+     "title": "Bloomreach",
+     "body": "Iets ouder, nog niet eerder gemeld: release 1.323 (9 tot 14 december) controleert tracking-toestemming nu bij elke open en klik. Trekt iemand die toestemming in, dan geldt dat ook voor mails die al verstuurd zijn. Tracking consent staat standaard uit. Gebruik je het wel, wijzig of verwijder dan niet zomaar een toestemmingscategorie: opens en kliks op mails met die categorie worden dan niet meer geregistreerd.",
+     "sources": [
+      {
+       "label": "Bloomreach: release 1.323",
+       "url": "https://documentation.bloomreach.com/engagement/changelog/1323"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Doe vandaag de Yotpo-check, ook voor oud-gebruikers",
+     "body": "Vraag per klant drie dingen na: gebruikt of gebruikte de webshop Yotpo, is er een melding van Yotpo binnengekomen, en wie beoordeelt de meldplicht? Zoek ook in oude app-lijsten en het verwerkersregister. Bij actieve gebruikers: vervang de API-secret en de Loyalty API-key, en test daarna of reviewverzoeken en loyaltydata nog in de ESP aankomen."
+    }
+   ],
+   "quiet": [
+    "Klaviyo: niets nieuws gevonden sinds de updates van 17 december.",
+    "Spotler en Deployteq: geen nieuws gevonden sinds gisteren."
+   ]
+  }
+ },
+ {
   "id": "2026-12-21",
   "data": {
    "date": "2026-12-21",
