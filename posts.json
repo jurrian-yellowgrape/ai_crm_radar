@@ -1,5 +1,133 @@
 [
  {
+  "id": "2026-12-23",
+  "data": {
+   "date": "2026-12-23",
+   "week": 52,
+   "kind": "day",
+   "title": "Microsoft stelt SMTP-stop uit tot eind januari",
+   "tldr": "Correctie op 7 en 14 december: Microsoft zet SMTP-login met wachtwoord niet eind december uit, maar geleidelijk vanaf eind januari 2027. Verder: Klaviyo laat per AI-functie zien wat die oplevert, en een werkwijze om cadeaukopers apart te houden in je januariflows.",
+   "items": [
+    {
+     "section": "trend",
+     "title": "SMTP-login met wachtwoord: een maand uitstel",
+     "tags": [
+      "Microsoft",
+      "Deliverability"
+     ],
+     "body": "Op 7 en 14 december schreven we dat Microsoft deze login eind december standaard uitzet in Exchange Online. Dat klopt niet meer. Op 16 december, dus vóór de vorige editie, maakte het Exchange-team bekend dat de uitrol tegen eind januari 2027 begint. Dat gebeurt geleidelijk, niet bij iedereen tegelijk.\n\nBeheerders kunnen via een diagnosetool in totaal maximaal 50 mailboxen uitzonderen tot en met 31 maart 2027. Let op: SMTP AUTH aan hebben staan op een mailbox telt niet als uitzondering. De definitieve einddatum volgt in de tweede helft van 2027.\n\nVoor klanten: campagnes en flows via de ESP raakt dit niet. Het gaat om order-, retour- of ERP-mails die met gebruikersnaam en wachtwoord via smtp.office365.com lopen. De kerstweek is dus veilig, maar vraag de IT-beheerder begin januari om een lijst. Stap over op OAuth of een transactionele maildienst en gebruik de uitzondering alleen als tijdelijke oplossing.",
+     "sources": [
+      {
+       "label": "Microsoft Exchange Team: reminder van 16 december",
+       "url": "https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078"
+      },
+      {
+       "label": "LazyAdmin: uitzondering aanvragen tot maart 2027",
+       "url": "https://lazyadmin.nl/office-365/smtp-auth-basic-auth-exemption/"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Cadeaukopers herkennen: laat ChatGPT de segmentregels uitwerken",
+     "tags": [
+      "ChatGPT",
+      "Segmentatie"
+     ],
+     "evergreen": true,
+     "body": "Wie in december een cadeau kocht, is in januari vaak geen goede ontvanger voor 'vul je voorraad aan' of 'meer in jouw maat'. Alleen staat 'cadeau' zelden als veld in je ESP. Je moet het afleiden uit signalen, zoals cadeauverpakking, een cadeaubericht of een afwijkend bezorgadres.\n\nLaat ChatGPT die signalen omzetten in regels die je zelf in je ESP bouwt. Geef eerst de velden die je echt hebt, zodat het model geen velden verzint. Vraag ook per regel wanneer die fout zit. Een ander bezorgadres kan ook gewoon het werkadres zijn.\n\nBouw daarna het segment, open 20 profielen en kijk of de indeling klopt. Pas dan sluit je de groep uit van een flow.\n\nAVG: je hebt alleen veldnamen en verzonnen voorbeeldwaarden nodig, geen klantdata. Voor deze opdracht heb je geen specifiek abonnement nodig.",
+     "prompt": "Je bent CRM-specialist voor een Nederlandse webshop in [categorie]. Ik wil decemberkopers verdelen in: waarschijnlijk cadeau, waarschijnlijk voor zichzelf, onbekend.\n\nBeschikbare velden in [ESP], met verzonnen voorbeeldwaarden:\n- Placed Order: datum, orderwaarde, productcategorie, maat\n- cadeauverpakking: ja/nee\n- cadeaubericht ingevuld: ja/nee\n- bezorgadres gelijk aan factuuradres: ja/nee\n- aantal eerdere orders\n[vul aan of haal weg]\n\nRegels:\n1. Gebruik alleen deze velden. Mis je iets, zet het dan onder 'ontbrekende data'.\n2. Eén zwak signaal is nooit genoeg voor 'waarschijnlijk cadeau'.\n3. Bij twijfel: onbekend.\n\nLever:\nA. Een tabel met: signaal, sterk of zwak, waarom, wanneer zit dit fout.\nB. De segmentdefinitie per groep als EN/OF-regels die ik kan nabouwen.\nC. Per groep: welke januariflow wel, welke niet, en één voorstel voor een eerste mail.\nD. Vijf testprofielen met verzonnen waarden en de verwachte groep, waaronder twee lastige gevallen.\n\nNoem geen verwachte omzet of conversie; die cijfers heb je niet.",
+     "sources": [
+      {
+       "label": "DEV Community: segmenteren na de feestdagen",
+       "url": "https://dev.to/synergistdigitalmedia/post-holiday-email-segmentation-what-to-do-with-all-those-december-buyers-566"
+      },
+      {
+       "label": "All About Email Marketing: van feestdagenkoper naar vaste klant",
+       "url": "https://www.allaboutemailmarketing.com/trustyourinbox/turn-holiday-customers-repeat-buyers"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "Klaviyo toont per AI-functie wat die oplevert",
+     "tags": [
+      "Klaviyo",
+      "Personalisatie",
+      "Rapportage"
+     ],
+     "body": "Sinds 21 december rapporteert Klaviyo het effect van Personalized Send Time, Audience Optimization en Personalized Content apart. Elke functie wordt vergeleken met een controlegroep, op opens, kliks, orders en afmeldingen. Gebruik dit voor je jaarevaluatie: kijk eerst naar orders en afmeldingen, pas daarna naar opens.",
+     "verdict": {
+      "relevance": "Hoog als een klant voor Personalization betaalt: je ziet of het pakket zijn geld waard is.",
+      "integration": "Native in Klaviyo. Je hoeft de controlegroepen niet zelf in te richten.",
+      "gdpr": "Geen extra export nodig. Het blijft profilering; check of de privacyverklaring dat dekt.",
+      "maturity": "Twee dagen oud. De releasenote noemt een gedeelde controlegroep, de helptekst een groep per campagne. Vraag Klaviyo hoe dat samenhangt.",
+      "price": "Personalized Send Time vereist Personalization of Advanced KDP. Voor de andere functies: check je pakket.",
+      "impact": "Je hoeft lift niet meer zelf uit te rekenen. Trek bij kleine lijsten geen conclusie uit één campagne."
+     },
+     "sources": [
+      {
+       "label": "Releasebot: Klaviyo release notes december",
+       "url": "https://releasebot.io/updates/klaviyo"
+      },
+      {
+       "label": "Klaviyo Help: Personalized Send Time en controlegroep",
+       "url": "https://help.klaviyo.com/hc/en-us/articles/45231714007323"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: RGE Studio, het vroegere Beefree",
+     "tags": [
+      "RGE Studio",
+      "Beefree",
+      "E-mailontwerp"
+     ],
+     "evergreen": true,
+     "body": "Beefree heet sinds dit jaar RGE Studio en hoort nu bij Really Good Emails. Het is een drag-and-drop-editor voor e-mail die losstaat van je ESP. Je ontwerpt één keer en exporteert naar bijvoorbeeld Klaviyo of Mailchimp, of als zip met HTML en beelden.\n\nInteressant is de MCP-koppeling: vanuit Claude of ChatGPT maak, bewerk en exporteer je mails in de editor. Je krijgt dan een ontwerp dat een collega zonder code kan aanpassen, in plaats van losse AI-HTML.\n\nWanneer kies je dit: als je voor meerdere klanten op verschillende ESP's ontwerpt. In het Business-pakket krijgt elke klant een eigen werkruimte met stijlen en koppelingen. Werk je per klant in één ESP met een prima editor, dan voegt het weinig toe.",
+     "verdict": {
+      "relevance": "Middel tot hoog voor een bureau met meerdere ESP's; laag bij één platform.",
+      "integration": "Onder meer Klaviyo en Mailchimp, plus zip en MCP. Of de directe koppelingen in het gratis pakket zitten, spreekt de eigen site tegen. Koppelingen met Deployteq, Copernica, Bloomreach en Spotler hebben we niet bevestigd; reken daar op zip of HTML.",
+      "gdpr": "Volgens de leverancier gehost op AWS in Ierland. Je hebt er geen klantdata nodig: werk met merge tags, niet met echte namen.",
+      "maturity": "Gevestigde editor onder een nieuwe naam; oude en nieuwe naam lopen in de documentatie nog door elkaar.",
+      "price": "Gratis instap. Professional $25 per maand bij jaarbetaling ($30 per maand los), Business $134 ($160 los). MCP zit in alle pakketten; AI-verbruik loopt via je eigen Claude- of ChatGPT-account.",
+      "impact": "De winst zit in ontwerpen hergebruiken over ESP's heen. Test met één template en controleer de export altijd in Outlook."
+     },
+     "sources": [
+      {
+       "label": "RGE Studio: prijzen",
+       "url": "https://reallygoodemails.com/pricing"
+      },
+      {
+       "label": "RGE Studio voor Claude en ChatGPT (MCP)",
+       "url": "https://reallygoodemails.com/features/ai/mcp"
+      },
+      {
+       "label": "RGE Studio: FAQ over de naamswijziging",
+       "url": "https://support.reallygoodemails.com/hc/en-us/articles/34680879171730-RGE-Studio-FAQ"
+      },
+      {
+       "label": "Beefree: AVG en hosting",
+       "url": "https://beefree.io/gdpr-compliance"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Haal cadeaukopers uit één januariflow",
+     "body": "Kies één klant en één flow die in januari op decemberorders reageert, zoals aanvullen of cross-sell. Bouw het segment 'waarschijnlijk cadeau' en geef de helft van die groep de gewone flow en de andere helft een mail over iets voor zichzelf. Vergelijk na 30 dagen orders en afmeldingen per ontvanger."
+    }
+   ],
+   "quiet": [
+    "Google bracht op 18 december Gemini Helium uit, een sneller model voor grote aantallen taken. In de Gemini-app hoef je niets te doen; gebruik je de API, test dan eerst je vaste prompts.",
+    "Bloomreach, Spotler, Copernica en Deployteq: geen nieuwe releases gevonden sinds gisteren.",
+    "Yotpo-lek: geen nieuwe feiten gevonden sinds gisteren.",
+    "Bronpagina's konden we vandaag niet rechtstreeks openen; deze editie steunt op zoekresultaten. Controleer prijzen en datums vóór je ze met een klant deelt."
+   ]
+  }
+ },
+ {
   "id": "2026-12-22",
   "data": {
    "date": "2026-12-22",
