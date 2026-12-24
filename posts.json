@@ -1,5 +1,144 @@
 [
  {
+  "id": "2026-12-24",
+  "data": {
+   "date": "2026-12-24",
+   "week": 52,
+   "kind": "day",
+   "title": "Perplexity-rapporten bewerk je nu in Excel en Docs",
+   "tldr": "Rustige dag voor kerst. Handig voor je jaarrapportage: bestanden van Perplexity Computer kun je nu in Excel of Google Sheets bijwerken en weer terugzetten. Verder: ChatGPT notuleert klantoverleg op de Mac, en Klaviyo heeft een nieuwe bouwer voor flowfilters.",
+   "items": [
+    {
+     "section": "technique",
+     "title": "Je jaaroverzicht per flow, met formules die je kunt controleren",
+     "tags": [
+      "Perplexity",
+      "Rapportage"
+     ],
+     "body": "Perplexity Computer is de agent van Perplexity die onder meer spreadsheets en documenten maakt. Sinds de update van 22 december open je zo'n bestand in Excel, Word, PowerPoint of de Google-varianten. Je past het aan, klikt op 'Finish editing' en je wijzigingen komen terug als nieuwe versie. Ook nieuw: klik in de Excel-weergave op een cel en je ziet de formule.\n\nDat laatste is de echte winst. Laat het model rekenen met formules in plaats van met ingetypte uitkomsten. Dan zie je waar een cijfer vandaan komt en herstel je een fout zelf.\n\nZo pak je het aan: exporteer per flow en per maand de totalen uit je ESP, laat het werkblad bouwen en reken drie cellen na. Klopt dat, vraag dan pas om conclusies.\n\nWat je nodig hebt: Computer zit in Pro (rond $20 per maand) en Max. Zwaar gebruik kost extra credits. Voor bewerken moet je Google Drive of Microsoft 365 koppelen. Of dat met Microsoft 365 ook in elk Pro-account werkt, konden we niet bevestigen; test het eerst.\n\nAVG: gebruik alleen totalen, geen profielen of e-mailadressen. Bij Free, Pro en Max staat gebruik van je data voor AI-training standaard aan. Zet 'AI data retention' uit in de instellingen vóór je iets uploadt; het werkt niet met terugwerkende kracht. Klantcijfers zijn ook vertrouwelijk, dus check je afspraken met de klant.",
+     "prompt": "Bijlage: CSV met één rij per flow per maand over 2026. Kolommen: maand, flow, verzonden, afgeleverd, unieke_kliks, orders, omzet, afmeldingen. Alleen totalen, geen persoonsgegevens.\n\nMaak een Excel-bestand met drie tabbladen:\n1. 'Data': de CSV, ongewijzigd.\n2. 'Per flow': per flow het jaartotaal, klikratio (kliks/afgeleverd), orders per 1.000 afgeleverd, omzet per afgeleverde mail en afmeldratio. Gebruik overal formules die naar 'Data' verwijzen. Typ geen uitkomsten in.\n3. 'Controle': totalen van 'Data' naast totalen van 'Per flow', met het verschil. Dat moet 0 zijn.\n\nRegels:\n- Ontbreekt een maand of is een waarde leeg: markeer de cel, vul niets in.\n- Tel ratio's nooit op en neem er geen gemiddelde van; reken altijd vanaf de totalen.\n- Gebruik geen benchmarks van internet.\n\nGeef daarna in de chat maximaal vijf opvallende punten. Noem bij elk punt de cel waarop je je baseert en één andere mogelijke verklaring. Sluit af met wat je op basis van deze data niet kunt zeggen.",
+     "sources": [
+      {
+       "label": "Adaptd: Perplexity Computer opent bestanden in Docs en Office",
+       "url": "https://adaptd.ai/updates/perplexity-computer-edit-google-docs-office/"
+      },
+      {
+       "label": "Perplexity Help: artifacts en benodigde koppelingen",
+       "url": "https://www.perplexity.ai/help-center/en/articles/2026102801-what-are-artifacts"
+      },
+      {
+       "label": "Perplexity Help: dataverzameling en opt-out",
+       "url": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+      },
+      {
+       "label": "Whizi: Computer in Pro en creditprijs",
+       "url": "https://whizi.io/resources/perplexity-computer/"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "ChatGPT notuleert klantoverleg op de Mac",
+     "tags": [
+      "ChatGPT",
+      "OpenAI",
+      "Vergaderen"
+     ],
+     "body": "Je 'dot', de persoonlijke agent in ChatGPT, kan sinds 22 december meeluisteren met een overleg. Hij gebruikt het geluid van je computer en verschijnt dus niet als deelnemer. Je krijgt een transcript, notities en actiepunten, en kunt tijdens het gesprek privé vragen stellen. Voor CRM-werk is de logische proef: laat na een campagneoverleg de briefing invullen en controleer die op datum, doelgroep en aanbod.",
+     "verdict": {
+      "relevance": "Middel. Nuttig als je veel klantoverleg hebt en briefings nu zelf uitwerkt.",
+      "integration": "In de ChatGPT-app voor macOS. Geen koppeling met je ESP nodig.",
+      "gdpr": "Deelnemers zien de dot niet. Meld het vooraf en vraag iedereen om toestemming; OpenAI legt die taak bij jou. Audio wordt standaard na verwerking verwijderd, tenzij de beheerder dat wijzigt. Geen gesprekken over individuele klantgegevens opnemen.",
+      "maturity": "Net uit, uitrol loopt nog. Dots werken in de EER voor Plus en Pro; of de vergaderfunctie al in Europese Business-accounts zit, is onbevestigd.",
+      "price": "Voor Business- en Enterprise-accounts die in aanmerking komen. Bij Enterprise moet de beheerder het eerst aanzetten.",
+      "impact": "Scheelt vooral uitwerken na afloop. Vergelijk bij de eerste drie gesprekken met je eigen notities."
+     },
+     "sources": [
+      {
+       "label": "OpenAI: release notes ChatGPT Business",
+       "url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes"
+      },
+      {
+       "label": "OpenAI Help: aan de slag met je dot",
+       "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
+      },
+      {
+       "label": "Neowin: dots volgen vergaderingen",
+       "url": "https://www.neowin.net/news/chatgpts-always-on-ai-agents-can-now-follow-your-meetings-and-act-on-them/"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: Data Studio, het vroegere Looker Studio",
+     "tags": [
+      "Data Studio",
+      "Google",
+      "Rapportage"
+     ],
+     "evergreen": true,
+     "body": "Looker Studio heet sinds april 2026 weer Data Studio. Het is de gratis dashboardtool van Google. Je zet er cijfers uit je ESP naast bijvoorbeeld GA4, in één rapport dat de klant zelf kan openen.\n\nWanneer kies je dit: als een klant e-mail, advertenties en webshop in één beeld wil, of als je voor klanten op verschillende ESP's dezelfde rapportage wilt. Wil je alleen campagnes binnen één ESP vergelijken, dan is het ingebouwde rapport sneller.\n\nBegin klein: zet maandtotalen per flow in een Google Sheet en bouw daar één pagina op. Betaal pas voor een koppeling als de klant het dashboard echt gebruikt.",
+     "verdict": {
+      "relevance": "Hoog voor een bureau met meerdere klanten en ESP's.",
+      "integration": "Google-bronnen zoals Sheets en BigQuery zitten erin. Voor Klaviyo heb je een koppeling van derden nodig, zoals Porter of Windsor.ai. Voor Deployteq, Copernica, Bloomreach en Spotler hebben we geen kant-en-klare koppeling bevestigd; reken op een export naar Sheets of BigQuery.",
+      "gdpr": "Werk met totalen. Let op bij 'Owner's credentials': kijkers zien de data dan zonder eigen toegang tot de bron. Een koppeling van derden is een extra verwerker.",
+      "maturity": "Bestaat sinds 2016. Oude en nieuwe naam lopen in de documentatie nog door elkaar.",
+      "price": "Gratis voor makers en kijkers. Pro kost $9 per gebruiker per project per maand. Porter heeft een gratis Klaviyo-koppeling met 30 dagen historie, daarna vanaf $15 per account per maand.",
+      "impact": "De winst zit in rapporten die je maandelijks niet opnieuw hoeft te bouwen. De eerste opzet kost wel tijd, vooral het gelijktrekken van definities."
+     },
+     "sources": [
+      {
+       "label": "Google Cloud: Data Studio en prijzen",
+       "url": "https://cloud.google.com/data-studio"
+      },
+      {
+       "label": "Google: welkom bij Data Studio (naamswijziging)",
+       "url": "https://docs.cloud.google.com/data-studio/welcome"
+      },
+      {
+       "label": "Google: data credentials",
+       "url": "https://docs.cloud.google.com/looker/docs/studio/data-credentials-article"
+      },
+      {
+       "label": "Porter: Klaviyo-koppeling en prijzen",
+       "url": "https://portermetrics.com/en/connectors/klaviyo/"
+      }
+     ]
+    },
+    {
+     "section": "platform",
+     "title": "Klaviyo",
+     "tags": [
+      "Klaviyo",
+      "Flows"
+     ],
+     "body": "Aanvulling op gisteren, ook van 21 december: flowfilters werken nu met dezelfde soort bouwer als segmenten, met duidelijkere EN/OF-groepen. Dat geldt ook voor triggerfilters, splits en berichtfilters. We vonden niets over gevolgen voor bestaande flows; open er na de kerst één ter controle.",
+     "sources": [
+      {
+       "label": "Releasebot: Klaviyo release notes december",
+       "url": "https://releasebot.io/updates/klaviyo"
+      },
+      {
+       "label": "Klaviyo: What's New",
+       "url": "https://www.klaviyo.com/whats-new"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Haal de kerstbelofte uit je lopende flows",
+     "body": "Zoek vandaag in je actieve flows op 'kerst', 'cadeau' en 'in huis'. Begin met verlaten winkelwagen, browse abandonment en welkom. Haal verlopen levertijden, kortingscodes en banners weg en check of de retourtermijn klopt. Stuur daarna van elke aangepaste mail een test naar jezelf."
+    }
+   ],
+   "quiet": [
+    "Claude: projecten kunnen elkaar sinds 22 december berichten sturen (bèta, voor Pro, Max en Ultra). Voor Team en Enterprise is nog geen datum bekend.",
+    "Bloomreach, Spotler, Copernica en Deployteq: geen nieuwe releases gevonden sinds gisteren.",
+    "Gmail, Yahoo en Microsoft: geen nieuwe afzendereisen gevonden. Yotpo-lek: geen nieuwe feiten die je aanpak veranderen.",
+    "Bronpagina's konden we vandaag niet rechtstreeks openen; deze editie steunt op zoekresultaten. Controleer prijzen en beschikbaarheid vóór je ze met een klant deelt."
+   ]
+  }
+ },
+ {
   "id": "2026-12-23",
   "data": {
    "date": "2026-12-23",
