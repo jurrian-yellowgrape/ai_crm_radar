@@ -1,5 +1,133 @@
 [
  {
+  "id": "2026-12-25",
+  "data": {
+   "date": "2026-12-25",
+   "week": 52,
+   "kind": "day",
+   "title": "ChatGPT-app stopt op Intel-Macs: check je werkplek",
+   "tldr": "Rustige eerste kerstdag. OpenAI stopt op 15 januari met de ondersteuning van de ChatGPT-app op Intel-Macs. Verder: je campagnekalender voor 2027 opzetten met Copilot in Excel, en Klaviyo-formulieren die ingelogde klanten herkennen.",
+   "items": [
+    {
+     "section": "ai",
+     "title": "ChatGPT: einde ondersteuning op Intel-Macs",
+     "tags": [
+      "ChatGPT",
+      "OpenAI",
+      "Beheer"
+     ],
+     "body": "Vanaf 15 januari 2027 ondersteunt OpenAI de ChatGPT-desktopapp en Codex niet meer op Macs met een Intel-processor. De app blijft wel staan, maar fixes en compatibiliteit zijn niet meer gegarandeerd. ChatGPT in de browser blijft gewoon werken. De oude desktopapp, ChatGPT Classic, stopt op 30 januari op zowel Mac als Windows.\n\nCheck via het Apple-menu > Over deze Mac welke processor je hebt. Draait er op een Intel-Mac werk dat alleen lokaal in de app staat, zoals een taak met bestanden op die Mac? Zet dat vóór 15 januari over.",
+     "verdict": {
+      "relevance": "Hoog met een Intel-Mac of ChatGPT Classic, anders nul.",
+      "integration": "Koppelingen in de browserversie vallen hier niet onder. Taken die lokaal op de Mac draaien wel.",
+      "maturity": "Bevestigd door OpenAI, met vaste datums.",
+      "impact": "Geen tijdwinst. Je voorkomt dat een vaste taak in januari ongemerkt stilvalt."
+     },
+     "sources": [
+      {
+       "label": "OpenAI Help: ChatGPT-app voor macOS",
+       "url": "https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app"
+      },
+      {
+       "label": "OpenAI Help: overstappen naar de nieuwe desktopapp",
+       "url": "https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app"
+      },
+      {
+       "label": "MacRumors (24 december)",
+       "url": "https://macrumors.com/2026/12/24/openai-to-end-chatgpt-and-codex-support-for-intel-macs-on-january-15"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Je campagnekalender 2027 bouwen met Copilot in Excel",
+     "tags": [
+      "Copilot",
+      "Campagneplanning"
+     ],
+     "evergreen": true,
+     "body": "Een jaarplanning gaat vaak mis op twee punten: verkeerde datums en te veel mails in dezelfde week. Laat Copilot daarom niet zelf feestdagen bedenken. Geef de datums mee en laat Excel de rest uitrekenen met formules. Verschuift een actie, dan schuiven briefing en verzending mee.\n\nLet in 2027 op Pasen: dat valt vroeg, op 28 maart. Je voorjaarscampagne moet dus al in februari klaarstaan. Moederdag (9 mei) zit vlak na Hemelvaart (6 mei).\n\nZet het bestand in OneDrive of SharePoint met AutoSave aan en kies in Copilot de bewerkmodus. Controleer daarna drie datums en één weektotaal met de hand.\n\nAbonnement: Microsoft noemt onder meer Microsoft 365 Copilot, Premium, en zakelijke abonnementen die in aanmerking komen voor Copilot Chat. Bronnen spreken elkaar op dat laatste punt tegen, dus kijk of de knop in jouw Excel staat. AVG: je hebt hier geen klantdata voor nodig.",
+     "prompt": "Bouw in deze lege werkmap een CRM-campagnekalender voor 2027 voor een Nederlandse webshop in [categorie].\n\nTabblad 'Momenten', als Excel-tabel. Gebruik alleen deze datums en voeg zelf niets toe:\n- Valentijnsdag 14-02-2027\n- Eerste paasdag 28-03-2027\n- Koningsdag 27-04-2027\n- Moederdag 09-05-2027\n- Vaderdag 20-06-2027\n- Black Friday 26-11-2027\n- Cyber Monday 29-11-2027\n- Sinterklaasavond 05-12-2027\n- Eerste kerstdag 25-12-2027\n- [eigen acties: naam + datum]\nKolommen: Moment, Datum, Weekdag, ISO-week, Relevant (ja/nee, laat leeg).\n\nTabblad 'Instellingen': briefing = 28 dagen vooraf, akkoord = 10 dagen vooraf, maximaal aantal campagnes per week = 3.\n\nTabblad 'Mails', als Excel-tabel met per moment drie rijen: aankondiging (10 dagen vooraf), herinnering (4 dagen vooraf), laatste kans (1 dag vooraf).\nKolommen: Moment, Type mail, Dagen vooraf, Verzenddatum, ISO-week, Briefing klaar, Akkoord klant, Segment, Status.\n\nTabblad 'Drukte': week 1 t/m 52 met het aantal mails per week. Kleur een week rood als het maximum wordt overschreden.\n\nRegels:\n1. Reken alle datums uit met formules die verwijzen naar 'Momenten' en 'Instellingen'. Typ geen berekende datum in.\n2. Laat Segment leeg; dat vul ik zelf in.\n3. Verplaats niets zelf. Geef onder 'Drukte' per rode week één voorstel.\n4. Sluit af met een lijst van aannames en de formule achter Verzenddatum, zodat ik die kan controleren.",
+     "sources": [
+      {
+       "label": "Microsoft: bewerken met Copilot in Office",
+       "url": "https://support.microsoft.com/en-us/topic/get-started-editing-with-copilot-in-office-6d043333-6eeb-49d8-a80c-681d29ab7c04"
+      },
+      {
+       "label": "Microsoft: FAQ over Copilot in Excel",
+       "url": "https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-excel-7a13758f-d61e-4a56-8440-f2c9a07802ec"
+      },
+      {
+       "label": "Gelato: e-commercekalender 2027",
+       "url": "https://www.gelato.com/nl/blog/ecommerce-holiday-calendar-2027"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: Make voor koppelingen met meerdere stappen",
+     "tags": [
+      "Make",
+      "Automatisering"
+     ],
+     "evergreen": true,
+     "body": "Make verbindt systemen via een visueel schema: elke stap is een blokje, met filters en vertakkingen ertussen. Je zet het naast je ESP voor werk dat daar niet in past. Denk aan een nieuwe review die bij een lage score een event in Klaviyo aanmaakt, zodat een flow het verzoek om een volgende review overslaat.\n\nVia de MCP-server kan Claude of ChatGPT je scenario's starten. Met een 'toolbox' geef je alleen de scenario's vrij die je kiest. Begin met scenario's die alleen lezen.\n\nTen opzichte van Zapier: Make is prettig als je veel vertakkingen hebt en alles in één schema wilt zien. Voor een simpele koppeling van A naar B voegt het weinig toe.",
+     "verdict": {
+      "relevance": "Middel tot hoog als je exports of statussen nu met de hand overzet.",
+      "integration": "Klaviyo heeft een app die Make zelf onderhoudt. De Bloomreach-app komt van een derde partij, Maxmel Tech. Voor Copernica, Spotler en Deployteq vonden we geen kant-en-klare app; reken daar op API-werk.",
+      "gdpr": "Kies bij het aanmaken een EU-zone. Let op bij AI-stappen: sommige functies draaien volgens Make altijd in de VS of het VK, ook met een EU-zone. Sluit een verwerkersovereenkomst.",
+      "maturity": "Gevestigd platform, met een MCP-server in alle pakketten.",
+      "price": "Gratis tot 1.000 credits per maand. Voor 10.000 credits noemt de prijspagina Core $12, Pro $21 en Teams $38 per maand; een recent blog van Make noemt iets lagere bedragen. Controleer dit vóór aankoop.",
+      "impact": "Hangt af van hoe vaak je de taak doet. Elke stap kost doorgaans een credit, dus reken eerst uit: stappen x aantal keer per maand."
+     },
+     "sources": [
+      {
+       "label": "Make: prijzen",
+       "url": "https://www.make.com/en/pricing"
+      },
+      {
+       "label": "Make: Klaviyo-integratie",
+       "url": "https://www.make.com/integrations/klaviyo"
+      },
+      {
+       "label": "Make Help: MCP-server",
+       "url": "https://help.make.com/make-mcp-server"
+      },
+      {
+       "label": "Make Help: AI-aanbieders en datazones",
+       "url": "https://help.make.com/ai-providers-and-data-zones-in-make"
+      }
+     ]
+    },
+    {
+     "section": "platform",
+     "title": "Klaviyo",
+     "tags": [
+      "Klaviyo",
+      "Formulieren"
+     ],
+     "body": "Sinds 22 december kunnen formulieren op de site en in de app gegevens van een ingelogde klant tonen, zoals de voornaam of producten in de winkelwagen. Een developer moet wel eerst de authenticatie inrichten. Wie niet is ingelogd, ziet de standaardtekst; schrijf die dus als volwaardige versie.",
+     "sources": [
+      {
+       "label": "Releasebot: Klaviyo release notes december",
+       "url": "https://releasebot.io/updates/klaviyo"
+      },
+      {
+       "label": "Klaviyo Developers: authenticatie voor formulieren",
+       "url": "https://developers.klaviyo.com/en/docs/set_up_authentication_for_dynamic_content_in_forms"
+      }
+     ]
+    }
+   ],
+   "quiet": [
+    "Bloomreach, Spotler, Copernica en Deployteq: geen nieuwe releases gevonden sinds gisteren.",
+    "Claude, Gemini en Perplexity: geen nieuwe functies gevonden sinds gisteren die je CRM-werk raken.",
+    "Gmail, Yahoo en Microsoft: geen nieuwe afzendereisen gevonden. Yotpo-lek: geen nieuwe feiten sinds gisteren.",
+    "Bronpagina's konden we vandaag niet rechtstreeks openen; deze editie steunt op zoekresultaten. Controleer prijzen en datums vóór je ze met een klant deelt."
+   ]
+  }
+ },
+ {
   "id": "2026-12-24",
   "data": {
    "date": "2026-12-24",
