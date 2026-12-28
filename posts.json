@@ -1,5 +1,212 @@
 [
  {
+  "id": "2026-12-28",
+  "data": {
+   "date": "2026-12-28",
+   "week": 53,
+   "kind": "week",
+   "title": "Vijf januari-deadlines voor je CRM-stack",
+   "tldr": "Een rustige kerstweek zonder grote releases, maar in januari lopen er wel vijf dingen af, van gratis Zapier-aanroepen tot het ophalen van externe mail in Gmail. Die laatste kan je openingscijfers bij Ziggo- en KPN-adressen raken. Deze week: loop de deadlines na en zet je A/B-tests van 2026 in één doorzoekbaar logboek.",
+   "items": [
+    {
+     "section": "trend",
+     "title": "Vijf deadlines tussen 5 januari en 1 februari",
+     "tags": [
+      "Zapier",
+      "OpenAI",
+      "Microsoft"
+     ],
+     "body": "De Radar noemde ze los van elkaar; hier staan ze op een rij.\n\n5 januari, 18.00 uur: MCP-aanroepen via Zapier zijn niet meer gratis. De prijspagina noemt daarna 1 task per geslaagde aanroep. Volgens andere bronnen staat er op Zapiers tarievenkaart 2. Reken voor de zekerheid met 2.\n\n15 januari: OpenAI stopt de ondersteuning van de ChatGPT-app op Intel-Macs.\n\nEind januari: Microsoft begint met het standaard uitzetten van SMTP-login met wachtwoord in Exchange Online.\n\n30 januari: ChatGPT Classic, de oude desktopapp, stopt op Mac en Windows.\n\n1 februari: AI-agents die Gmail, Drive of Sheets aansturen, moeten via Googles eigen MCP-servers of CLI werken.\n\nVoor klanten: campagnes die gewoon via de ESP lopen, raakt dit niet. Het risico zit in de randen: een ordermail via Office 365, een Zap met een AI-stap, een rapport dat op iemands Mac draait. Vraag per klant wie die koppelingen beheert.",
+     "sources": [
+      {
+       "label": "Zapier: prijzen",
+       "url": "https://zapier.com/pricing"
+      },
+      {
+       "label": "OpenAI Help: ChatGPT-app voor macOS",
+       "url": "https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app"
+      },
+      {
+       "label": "OpenAI Help: overstappen naar de nieuwe desktopapp",
+       "url": "https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app"
+      },
+      {
+       "label": "Google Workspace: regels voor AI-agents",
+       "url": "https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace"
+      },
+      {
+       "label": "Microsoft Exchange Team: reminder van 16 december",
+       "url": "https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078"
+      }
+     ]
+    },
+    {
+     "section": "trend",
+     "title": "Gmail haalt in januari geen externe mail meer op",
+     "tags": [
+      "Gmail",
+      "Deliverability"
+     ],
+     "body": "Google stopt in januari 2027 met Gmailify en met het ophalen van mail uit andere accounts via POP in Gmail op het web. Een exacte dag noemt Google niet. Al opgehaalde mail blijft staan. 'Verzenden als' voor externe adressen blijft toch bestaan; dat draaide Google op 16 december terug. Aan de afzendereisen verandert hierdoor niets.\n\nVoor klanten: wie een Ziggo- of KPN-adres in Gmail las, ziet nieuwe mail daar straks niet meer, tenzij die persoon doorsturen of de Gmail-app instelt. Onze inschatting, niet door een bron bevestigd: een deel van deze ontvangers lijkt ineens inactief. Hoe groot die groep is, weten we niet. Leg daarom nu de opens en kliks per maildomein vast. Zie je na januari een daling bij juist deze domeinen, zet die mensen dan niet meteen in een sunset-flow. Komt er support-mail binnen op een Gmail-adres dat een ander account uitleest? Laat de klant dat deze week omzetten.",
+     "sources": [
+      {
+       "label": "Gmail Help: wijzigingen externe accounts",
+       "url": "https://support.google.com/mail/answer/17101213?hl=en"
+      },
+      {
+       "label": "Gmail Help: Gmailify en POP (NL)",
+       "url": "https://support.google.com/mail/answer/16604719?hl=nl"
+      },
+      {
+       "label": "heise: 'Send mail as' blijft",
+       "url": "https://www.heise.de/en/news/Gmail-Google-drops-Gmailify-and-POP-access-keeps-Send-mail-as-11564033.html"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Je A/B-tests van 2026 als doorzoekbaar logboek in Sheets",
+     "tags": [
+      "Gemini",
+      "A/B-testen"
+     ],
+     "body": "Veel testkennis zit verstopt in losse rapporten. Met Sheets canvas maakt Gemini van een tabel een kleine app met filters en kaartjes. Sinds december werkt dat ook in het Nederlands.\n\nZet eerst al je tests in één tabblad: klant, datum, kanaal, flow of campagne, hypothese, variant A, variant B, ontvangers en orders per variant, uitslag, les. Laat de cijfers door formules in het blad uitrekenen, niet door de canvas. Open daarna Gemini in Sheets, kies 'Canvas maken' en plak de prompt.\n\nControleer drie tests met de hand. Let ook op bewerken: een wijziging in de canvas past direct je blad aan.\n\nAbonnement: volgens Google en vakmedia onder meer Workspace Business Standard en Plus (60 canvassen per maand) en Google AI Pro of Ultra. Slimme functies moeten aanstaan. AVG: gebruik alleen totalen per variant, geen klantgegevens. Publiceer je een canvas via een link, dan kan de onderliggende data zichtbaar zijn voor kijkers. Maak dus per klant een apart bestand.",
+     "prompt": "Maak van het tabblad 'Testlog' een canvas waarin ik onze A/B-tests kan doorzoeken.\n\nKolommen: Klant, Datum, Kanaal, Flow of campagne, Element (onderwerpregel, aanbod, timing, ontwerp), Hypothese, Variant A, Variant B, Ontvangers A, Ontvangers B, Orders A, Orders B, Uitslag, Les.\n\nBovenaan:\n- filters op Kanaal, Element en Uitslag\n- een zoekveld dat zoekt in Hypothese en Les\n- het aantal tests in de huidige selectie\n\nDaaronder één kaart per test met: datum, flow, hypothese, beide varianten naast elkaar, orders per 1.000 ontvangers per variant, uitslag en les.\n\nRegels:\n1. Gebruik alleen waarden uit het blad. Is een cel leeg, toon dan 'niet ingevuld'.\n2. Bepaal zelf geen winnaar. Neem de kolom Uitslag letterlijk over.\n3. Geef een kaart het label 'kleine test' als een variant minder dan 1.000 ontvangers heeft.\n4. Maak de canvas alleen-lezen: geen knoppen waarmee ik het blad wijzig.\n5. Zet onderaan een lijst 'Nog niet getest': combinaties van Kanaal en Element zonder enkele test.",
+     "sources": [
+      {
+       "label": "Google: Sheets canvas in 28 extra talen",
+       "url": "https://workspaceupdates.googleblog.com/2026/12/sheets-canvas-is-now-available-in-28-additional-languages.html"
+      },
+      {
+       "label": "Google Help: een Sheets canvas maken",
+       "url": "https://support.google.com/docs/answer/17035851?hl=en"
+      },
+      {
+       "label": "Google: limieten voor AI-functies",
+       "url": "https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/about-ai-usage-limits"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "Salesforce Marketing Cloud is te bedienen vanuit ChatGPT",
+     "tags": [
+      "Salesforce",
+      "ChatGPT",
+      "Agents"
+     ],
+     "body": "Iets ouder (16 december), nog niet eerder gemeld. Campaign Agent bouwt campagnes en stuurt ze bij op basis van een doel. Hij is algemeen beschikbaar, maar alleen genoemd voor Marketing Cloud Next. Daarnaast zijn er 15 Marketing Cloud-skills voor ChatGPT, nog in bèta. Zit een klant op het oudere Marketing Cloud Engagement, dan is vooral de MCP-server interessant: daarmee beheert een AI-tool onder meer data extensions en journeys.",
+     "verdict": {
+      "relevance": "Laag voor de meeste Yellowgrape-klanten, hoog bij een Salesforce-klant.",
+      "integration": "MCP voor Next en Engagement; ChatGPT via de Salesforce-plugin.",
+      "gdpr": "Begin met alleen lezen. Spreek met de klant af welke data naar ChatGPT mag.",
+      "maturity": "Campaign Agent en MCP voor Engagement zijn algemeen beschikbaar, de ChatGPT-skills zijn bèta.",
+      "impact": "Nog geen onafhankelijke cijfers gevonden."
+     },
+     "sources": [
+      {
+       "label": "Salesforce: vernieuwde Marketing Cloud",
+       "url": "https://salesforce.com/news/stories/expanded-marketing-cloud-portfolio-ai-era/"
+      },
+      {
+       "label": "Martech Notes",
+       "url": "https://www.martechnotes.com/salesforce-expands-marketing-cloud-portfolio-with-ai-discovery-research-and-campaign-agents/"
+      },
+      {
+       "label": "Salesforce Developers: MCP voor Engagement",
+       "url": "https://developer.salesforce.com/blogs/2026/06/the-mcp-server-for-marketing-cloud-engagement-is-now-ga"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: Omnisend voor kleinere webshops",
+     "tags": [
+      "Omnisend",
+      "ESP"
+     ],
+     "evergreen": true,
+     "body": "Omnisend is een ESP voor webshops, met e-mail, sms en web push in één flowbouwer. Je zet hem niet naast maar in plaats van je huidige platform. Dat is vooral interessant voor een kleine webshop die Klaviyo te duur vindt en geen ingewikkelde segmenten nodig heeft.\n\nHandig voor een bureau: er is een officiële MCP-koppeling voor Claude en ChatGPT. Daarmee vraag je resultaten op en maak je campagnes en segmenten. De koppeling kan ook wijzigen, dus begin met alleen lezen.\n\nWanneer niet: bij een klant die al goed draait op Klaviyo, Bloomreach of Deployteq. De migratie van flows, toestemmingen en verzendreputatie kost dan al snel meer dan je bespaart.",
+     "verdict": {
+      "relevance": "Middel: vooral voor nieuwe of kleine klanten.",
+      "integration": "Officiële MCP-server en API. Controleer per klant de koppeling met het webshopplatform.",
+      "gdpr": "Verwerkersovereenkomst met Europese standaardclausules. Eén externe scan noemt opslag in Neurenberg; bij Omnisend zelf vonden we dat niet bevestigd.",
+      "maturity": "Gevestigde ESP. Voor MCP raadt Omnisend voorlopig versie 1 aan, niet versie 2.",
+      "price": "Gratis tot 250 contacten en 500 mails per maand. Standard vanaf $16 (500 contacten), Pro vanaf $59 (2.500 contacten). Voor sms heb je als nieuwe klant Pro nodig.",
+      "impact": "Mogelijk lagere licentiekosten. Vergelijk op het echte aantal contacten, want de prijs loopt daarmee op."
+     },
+     "sources": [
+      {
+       "label": "Omnisend: prijzen",
+       "url": "https://www.omnisend.com/pricing/"
+      },
+      {
+       "label": "Omnisend Help: pakketten 2026",
+       "url": "https://support.omnisend.com/en/articles/3533018-omnisend-pricing-plans-2026"
+      },
+      {
+       "label": "Omnisend Help: MCP koppelen",
+       "url": "https://support.omnisend.com/en/articles/15096086-connect-omnisend-mcp-to-ai-tools"
+      },
+      {
+       "label": "Omnisend: verwerkersovereenkomst",
+       "url": "https://www.omnisend.com/data-processing-agreement/"
+      }
+     ]
+    },
+    {
+     "section": "platform",
+     "title": "Klaviyo",
+     "tags": [
+      "Klaviyo",
+      "TikTok Shop"
+     ],
+     "body": "Sinds 22 december kan Klaviyo kopers uit TikTok Shop synchroniseren voor onder meer welkomst- en winkelwagenmails. Je moet toegang aanvragen, en TikTok noemt het in zijn Amerikaanse handleiding een pilot. Over Nederland vonden we niets, dus beloof het nog niet aan klanten.",
+     "sources": [
+      {
+       "label": "Klaviyo: What's New",
+       "url": "https://www.klaviyo.com/whats-new"
+      },
+      {
+       "label": "TikTok Shop: Klaviyo-handleiding (VS)",
+       "url": "https://seller-us.tiktok.com/university/essay?knowledge_id=4057268900202292&lang=en"
+      }
+     ]
+    },
+    {
+     "section": "trend",
+     "title": "Yotpo-lek: Casio meldt 1,35 miljoen records",
+     "tags": [
+      "Yotpo",
+      "Datalek"
+     ],
+     "body": "Casio maakte op 22 december bekend dat bij het Yotpo-lek mogelijk 1.350.867 records zijn geraakt. Dat zijn records, geen personen. Het gaat onder meer om namen, e-mailadressen en telefoonnummers. Misbruik was op dat moment niet vastgesteld. In Nederland worden nu ook LaDress en Marie-Stella-Maris genoemd.\n\nVoor klanten: de check van 22 december blijft gelden, ook voor webshops die Yotpo vroeger gebruikten. Verstuur je in januari reviewverzoeken of mails over bestellingen? Houd afzender en linkdomein dan hetzelfde als altijd, zodat klanten echte mail van phishing kunnen onderscheiden.",
+     "sources": [
+      {
+       "label": "BleepingComputer: Casio en Yotpo",
+       "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/"
+      },
+      {
+       "label": "BusinessWise: Nederlandse webwinkels",
+       "url": "https://www.businesswise.nl/it/yotpo-hack-datalek-ikea~8c08823"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Leg vóór 1 januari je nulmeting per maildomein vast",
+     "body": "Kies één klant met veel Nederlandse consumenten. Exporteer over de laatste 90 dagen per maildomein het aantal ontvangers, kliks en orders: gmail.com, ziggo.nl, kpnmail.nl, hotmail.com en de rest. Herhaal dit eind februari.\n\nDaalt het aantal kliks alleen bij ziggo.nl en kpnmail.nl? Test dan bij de helft van die groep een extra maand uitstel vóór de sunset-flow, en vergelijk hoeveel mensen alsnog klikken of kopen. Kost ongeveer een half uur per klant."
+    }
+   ],
+   "quiet": [
+    "Bloomreach, Spotler, Copernica en Deployteq: geen nieuwe releases gevonden deze week.",
+    "Terugblik: Claude Opus 5.6 en Sonnet 5.6 kwamen op 21 december uit. Bouw je via de API, controleer JSON-uitvoer dan voordat die naar je ESP gaat.",
+    "Gmail, Yahoo en Microsoft: geen nieuwe afzendereisen gevonden.",
+    "Bronpagina's konden we vandaag niet rechtstreeks openen; deze editie steunt op zoekresultaten. Controleer prijzen en datums vóór je ze met een klant deelt."
+   ]
+  }
+ },
+ {
   "id": "2026-12-25",
   "data": {
    "date": "2026-12-25",
