@@ -1,5 +1,125 @@
 [
  {
+  "id": "2026-12-29",
+  "data": {
+   "date": "2026-12-29",
+   "week": 53,
+   "kind": "day",
+   "title": "WhatsApp-marketing verhuist in 2027 naar andere API",
+   "tldr": "Rustige dag zonder nieuwe releases. Wel relevant voor je jaarplan: WhatsApp-marketing via de gewone Cloud API stopt op 13 oktober 2027, en voor nieuwe accounts al op 13 april. Verder: retourredenen omzetten in betere mails, en gratis meten hoe Outlook.com je verzend-IP beoordeelt.",
+   "items": [
+    {
+     "section": "trend",
+     "title": "WhatsApp: marketing verdwijnt uit de Cloud API",
+     "tags": [
+      "WhatsApp",
+      "Meta"
+     ],
+     "body": "Iets ouder (oktober), nog niet eerder gemeld. Meta stopt op 13 oktober 2027 met marketingberichten via de Cloud API. Daarna geeft zo'n verzending een foutmelding. De opvolger is de Marketing Messages API. Accounts die op of na 13 april 2027 worden aangemaakt, kunnen al meteen geen marketing meer via de Cloud API sturen. Service-, verificatie- en utility-berichten, zoals een orderupdate, blijven waar ze zijn.\n\nVoor klanten: loopt WhatsApp via een ESP of een partij als Bird, dan ligt het technische werk vooral bij die leverancier. We vonden nog geen migratiedatum van Klaviyo, Bloomreach, Spotler of Bird. Vraag er dus naar, zeker als een klant in 2027 met WhatsApp wil starten. Heeft een klant een eigen koppeling, zet de ombouw dan nu op de planning. Let ook op utility-templates met een kortingsregel erin: deelt Meta die in als marketing, dan vallen ze straks ook onder de nieuwe route.",
+     "sources": [
+      {
+       "label": "Meta: Marketing Messages API",
+       "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview"
+      },
+      {
+       "label": "ppc.land: Cloud API en marketingberichten",
+       "url": "https://ppc.land/whatsapp-cloud-api-loses-marketing-messages-on-october-13-2027/"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Van retourredenen naar betere productmails",
+     "tags": [
+      "Algemeen",
+      "Gestructureerde output",
+      "Retouren"
+     ],
+     "evergreen": true,
+     "body": "Na de feestdagen heb je veel verse retourredenen. Vaak blijven ze bij de klantenservice liggen, terwijl er bruikbare tekst voor je flows in zit. Een AI-model kan de vrije tekst labelen, als je de labels vooraf vastlegt. Zonder vaste lijst verzint het steeds nieuwe categorieën en kun je niets optellen.\n\nZo doe je het: exporteer alleen retour-id, productgroep en toelichting. Label eerst 20 regels zelf en vergelijk die met de uitkomst. Kloppen er minder dan 17, scherp dan de omschrijving van je labels aan. Tel de labels daarna in een spreadsheet, niet in de chat.\n\nWerkt in Claude, ChatGPT, Gemini en Copilot. Bouw je dit via een API, gebruik dan gestructureerde uitvoer met een vast schema en controleer het resultaat alsnog.\n\nAVG: haal namen, e-mailadressen, ordernummers en telefoonnummers eruit, ook uit de toelichting zelf. Klanten schrijven soms iets over hun gezondheid of zwangerschap; verwijder die regels. Gebruik een zakelijk account met verwerkersovereenkomst.",
+     "prompt": "Je labelt retourredenen van een webshop. Hieronder staan regels met: retour_id | productgroep | toelichting.\n\nKies per regel precies één label:\n- maat_te_klein\n- maat_te_groot\n- anders_dan_verwacht (kleur, materiaal of uitstraling wijkt af)\n- defect_of_beschadigd\n- te_laat\n- cadeau_niet_passend (de ontvanger wilde iets anders)\n- bedacht\n- onduidelijk\n\nRegels:\n1. Baseer je alleen op de toelichting. Twijfel je, kies dan 'onduidelijk'.\n2. Neem als bewijs maximaal 8 woorden letterlijk over.\n3. Zet mail_kan_helpen alleen op true als informatie vóór of vlak na de aankoop deze retour had kunnen voorkomen.\n4. Tel niets op en trek geen conclusies.\n\nGeef alleen een JSON-array terug:\n[{\"retour_id\": \"\", \"productgroep\": \"\", \"label\": \"\", \"bewijs\": \"\", \"mail_kan_helpen\": true}]\n\nData:\n[plak hier maximaal 100 regels]\n\nVervolgprompt, nadat je zelf hebt geteld:\n'In productgroep [X] is [label] de meest genoemde reden: [aantal] van [totaal] retouren. Schrijf twee varianten van een tekstblok van maximaal 40 woorden voor de browse-abandonmentmail. Gebruik alleen deze feiten uit de maattabel: [plak]. Beloof niets over retourkosten.'",
+     "sources": [
+      {
+       "label": "Claude Docs: content indelen met een schema",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/classify-content"
+      },
+      {
+       "label": "OpenAI: structured outputs",
+       "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "Claude-projecten kunnen elkaar berichten sturen",
+     "tags": [
+      "Claude",
+      "Anthropic",
+      "Projecten"
+     ],
+     "body": "Sinds 22 december kan het ene Claude-project een bericht sturen naar het andere. Handig als je bijvoorbeeld een project met je QA-regels hebt en een los project per campagne. Werk je met één project per klant, wees dan voorzichtig: kies 'Allow once' in plaats van 'Always allow', of zet berichten uit in de instellingen van klantprojecten. Zo voorkom je dat informatie van klant A bij klant B belandt.",
+     "verdict": {
+      "relevance": "Middel: vooral voor wie al met meerdere projecten werkt.",
+      "integration": "Alleen tussen projecten in de Claude-apps.",
+      "gdpr": "Houd klantprojecten gescheiden. Hoeveel context er precies meegaat, vermeldt de aankondiging niet.",
+      "maturity": "Bèta; kan nog veranderen.",
+      "price": "Genoemd voor Pro, Max en Ultra. Team en Enterprise staan er niet bij.",
+      "impact": "Scheelt knip- en plakwerk. Geen cijfers beschikbaar."
+     },
+     "sources": [
+      {
+       "label": "Claude: changelog 22 december",
+       "url": "https://claude.com/changelog/projects-can-message-each-other"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: Microsoft SNDS voor Outlook.com",
+     "tags": [
+      "Microsoft SNDS",
+      "Deliverability"
+     ],
+     "evergreen": true,
+     "body": "SNDS is een gratis dienst van Microsoft die per verzend-IP toont hoe Outlook.com en Hotmail je mail beoordelen: volume, klachtenpercentage en filterresultaat. Groen betekent dat minder dan 10% als spam is gezien, geel 10 tot 90%, rood meer dan 90%. Het is de tegenhanger van Google Postmaster Tools, maar dan per IP in plaats van per domein.\n\nJe gebruikt het naast je ESP, als kliks bij hotmail.com of outlook.com dalen en Gmail stabiel blijft. Als richtpunt noemt Microsoft een klachtenpercentage onder 0,3%.\n\nWanneer niet: op gedeelde IP's krijg je doorgaans geen toegang. Vraag je ESP dan of zij de SNDS-status willen delen. Volgens vakmedia verhuisde het portaal in juni 2026 en werken oude automatische exports niet meer. Had een klant zo'n koppeling, controleer die dan.",
+     "verdict": {
+      "relevance": "Hoog bij klanten met een eigen verzend-IP, laag op gedeelde IP's.",
+      "integration": "Los portaal. Bij een IP van je ESP moet die meestal de toegang goedkeuren.",
+      "gdpr": "Laag risico: de rapporten gaan over IP's, niet over ontvangers.",
+      "maturity": "Bestaat al jaren; het portaal is dit jaar vernieuwd.",
+      "price": "Gratis.",
+      "impact": "Je ziet sneller of een daling bij Microsoft-adressen een reputatieprobleem is."
+     },
+     "sources": [
+      {
+       "label": "Microsoft: SNDS FAQ",
+       "url": "https://substrate.office.com/ip-domain-management-snds/SNDS/FAQ"
+      },
+      {
+       "label": "Postmastery: wat er in 2026 veranderde",
+       "url": "https://www.postmastery.com/the-first-big-snds-update-in-years-what-changed-and-why-it-matters/"
+      },
+      {
+       "label": "Iterable: SNDS en eigen IP's",
+       "url": "https://iterable.com/blog/improve-deliverability-with-snds/"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Test één maatadvies in je browse-abandonmentmail",
+     "body": "Kies de productgroep met de meeste maatretouren. Zet in de helft van de browse-abandonmentmails een kort maatadvies boven de productfoto. Vergelijk na vier weken de orders per ontvanger én het aandeel retouren per order. Minder kliks met minder retouren kan nog steeds winst zijn."
+    }
+   ],
+   "quiet": [
+    "Klaviyo, Bloomreach, Spotler, Copernica en Deployteq: geen nieuwe releases gevonden sinds gisteren.",
+    "HubSpot: volgens Martech Notes start op 2 januari de bèta van API-versie 2027.03, met gewijzigde antwoorden. Alleen relevant als een koppeling naar die versie overstapt.",
+    "Overnames van Mailchimp en Braze: de Australische toezichthouder ACCC onderzoekt beide deals, meldt SMTPedia. Voor klanten verandert er nu niets.",
+    "De meeste bronpagina's konden we niet rechtstreeks openen; behalve bij Claude steunt deze editie op zoekresultaten. Controleer datums vóór je ze met een klant deelt."
+   ]
+  }
+ },
+ {
   "id": "2026-12-28",
   "data": {
    "date": "2026-12-28",
