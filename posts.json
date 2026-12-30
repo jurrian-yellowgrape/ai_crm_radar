@@ -1,5 +1,141 @@
 [
  {
+  "id": "2026-12-30",
+  "data": {
+   "date": "2026-12-30",
+   "week": 53,
+   "kind": "day",
+   "title": "Klaviyo zet eigen objecten automatisch in je mail",
+   "tldr": "Klaviyo kan sinds gisteren records uit eigen objecten, zoals winkels of workshops, automatisch in een mail tonen. Verder: Mailchimp is nu te bedienen vanuit AI-tools, en een werkwijze om 'Beste None' uit je personalisatie te houden.",
+   "items": [
+    {
+     "section": "platform",
+     "title": "Klaviyo",
+     "tags": [
+      "Klaviyo",
+      "E-mailontwerp"
+     ],
+     "body": "Nieuw sinds 29 december: object feeds en object blocks. Je maakt een feed van een eigen object (custom object) en sleept die als blok in je mail. Het blok toont maximaal 10 records en ververst mee met de feed. Denk aan winkels, workshops of evenementen, zonder dat iemand de mail handmatig bijwerkt.\n\nLet op twee grenzen. Het werkt alleen in de drag-and-drop-editor, niet in eigen HTML-templates. En een feed kan niet als het object aan profielen hangt. Wil je iemands eigen abonnement of huisdier tonen, dan heb je een objectfilter in de template nodig.\n\nVerder kun je sinds 22 december meerdere accounts onder één organisatie hangen, handig voor klanten met meerdere merken.",
+     "sources": [
+      {
+       "label": "Klaviyo: What's New",
+       "url": "https://www.klaviyo.com/whats-new"
+      },
+      {
+       "label": "Klaviyo Help: object block in een e-mail",
+       "url": "https://help.klaviyo.com/hc/en-us/articles/60162663164187"
+      },
+      {
+       "label": "Klaviyo Help: custom objects in templates",
+       "url": "https://help.klaviyo.com/hc/en-us/articles/35146367972763"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Personalisatiecode laten schrijven mét testgevallen",
+     "tags": [
+      "Claude",
+      "Personalisatie",
+      "QA"
+     ],
+     "evergreen": true,
+     "body": "Vraag je een AI-model om een stukje personalisatie, dan krijg je meestal code die werkt voor een klant met een compleet profiel. Het gaat mis bij lege velden. Laat Claude daarom eerst de testgevallen maken en pas daarna de code.\n\nEen voorbeeld dat we zelf hebben nagerekend in standaard Jinja: {{ voornaam|default('klant') }} vangt alleen een ontbrekend veld op. Is het veld leeg, dan staat er niets. Is de waarde None, dan staat er letterlijk 'None'. Met default('klant', true) gaat het in alle drie de gevallen goed.\n\nNeem die code niet blind over. Bloomreach gebruikt Jinja, maar ondersteunt niet alle filters; de eigen voorbeelden werken met een if/else. Klaviyo gebruikt een andere, op Django lijkende syntax. Geef dus altijd je platform op en plak een werkend voorbeeld uit een bestaande template mee.\n\nMaak daarna in je ESP een testprofiel per geval en bekijk de preview. Claude kan niet zien hoe jouw ESP de code echt verwerkt.\n\nAVG: gebruik verzonnen testprofielen, geen echte klanten. De velden en regels zijn genoeg.",
+     "prompt": "Je schrijft personalisatiecode voor e-mail.\n\nPlatform: [Klaviyo / Bloomreach / Copernica / ...]\nWerkend voorbeeld uit onze template: [plak een bestaand stukje code]\n\nWat de lezer moet zien:\n- Aanhef met voornaam. Zonder voornaam: 'Hoi,'\n- Heeft de klant 100 punten of meer: 'Je hebt [punten] punten. Goed voor een beloning.'\n- Heeft de klant 1 tot en met 99 punten: 'Nog [100 min punten] punten tot je beloning.'\n- Bij 0 punten of een onbekend saldo: toon het hele puntenblok niet.\n\nVelden: voornaam (tekst), punten (getal, maar kan als tekst binnenkomen)\n\nStap 1. Maak een tabel met testgevallen: nummer | voornaam | punten | verwachte tekst. Neem in elk geval mee: veld ontbreekt, veld leeg, waarde None, alleen een spatie, punten 0, 1, 99, 100, en punten als tekst '100'. Stop hier en wacht op mijn akkoord.\n\nStap 2. Schrijf na akkoord de code, in dezelfde syntax als het voorbeeld. Gebruik geen filter of functie waarvan je niet zeker weet dat dit platform die ondersteunt. Zet twijfelgevallen in een aparte lijst 'zelf controleren'.\n\nStap 3. Loop elk testgeval na: welke tak van de code wordt geraakt en welke tekst verschijnt er? Wijkt iets af van de tabel, verbeter dan de code en loop alles opnieuw na.",
+     "sources": [
+      {
+       "label": "Jinja: broncode van het default-filter",
+       "url": "https://github.com/pallets/jinja/blob/main/src/jinja2/filters.py"
+      },
+      {
+       "label": "Bloomreach: Jinja-filters",
+       "url": "https://documentation.bloomreach.com/engagement/docs/filters"
+      },
+      {
+       "label": "Bloomreach: voorbeelden met Jinja",
+       "url": "https://documentation.bloomreach.com/engagement/docs/useful-jinja-snippets"
+      },
+      {
+       "label": "Klaviyo: personalisatie in berichten",
+       "url": "https://developers.klaviyo.com/en/docs/django_message_design"
+      }
+     ]
+    },
+    {
+     "section": "ai",
+     "title": "Mailchimp is te bedienen vanuit je AI-tool",
+     "tags": [
+      "Mailchimp",
+      "MCP",
+      "Agents"
+     ],
+     "body": "Eerder deze maand uitgebracht, nog niet door ons gemeld. Mailchimp heeft een eigen MCP-server, waarmee een AI-tool campagneresultaten kan opvragen, contacten kan segmenteren en campagnes kan klaarzetten. Je kiest zelf het toegangsniveau: lezen, schrijven of verzenden. Begin met alleen lezen, bijvoorbeeld voor je maandrapport. Voor Claude, ChatGPT, Gemini en Perplexity raadt Mailchimp de connector uit de eigen appbibliotheek van die tool aan.",
+     "verdict": {
+      "relevance": "Hoog als je Mailchimp-klanten beheert, anders laag.",
+      "integration": "Via MCP. Er zijn ook servers van derden; gebruik de officiële.",
+      "gdpr": "Contactgegevens kunnen in je AI-tool belanden. Regel een verwerkersovereenkomst en vraag alleen totalen op.",
+      "maturity": "Net uit. Test eerst op een account zonder echte contacten.",
+      "price": "Volgens Mailchimp bij de start gratis op elk pakket. Je AI-tool kan wel een betaald abonnement vragen.",
+      "impact": "Scheelt vooral exporteren en overtypen bij rapportages. Geen onafhankelijke cijfers."
+     },
+     "sources": [
+      {
+       "label": "Mailchimp: aankondiging MCP-server",
+       "url": "https://mailchimp.com/newsroom/mailchimp-launches-mcp-server-marketing-email/"
+      },
+      {
+       "label": "Mailchimp: verbinden en rechten",
+       "url": "https://mailchimp.com/developer/mcp/guides/connect"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: MJML voor onderhoudbare templates",
+     "tags": [
+      "MJML",
+      "E-mailontwerp"
+     ],
+     "evergreen": true,
+     "body": "MJML is een gratis opmaaktaal voor responsive e-mail, gemaakt door Mailjet. Je schrijft korte, leesbare code met secties, kolommen en knoppen. MJML zet die om naar de lange HTML met tabellen die mailclients nodig hebben. Je kunt het proberen in de online editor of werken met de plugin voor Visual Studio Code.\n\nWaarom naast je ESP: je beheert één bron per klant en plakt de HTML in elk platform dat eigen HTML accepteert. AI-modellen hebben ook minder code te schrijven, dus je controleert het resultaat sneller.\n\nWanneer niet: als de klant zelf in de drag-and-drop-editor wil werken. De HTML blijft na het plakken één blok code. Pas wijzigingen dus altijd in de MJML-bron aan, niet in je ESP.\n\nLet op bij oudere projecten: in de huidige versie staat het invoegen van losse bestanden (mj-include) standaard uit. Gebruik je gedeelde headers of footers, zet het dan bewust aan. En test je merge tags na het omzetten.",
+     "verdict": {
+      "relevance": "Hoog voor wie zelf HTML-templates bouwt, laag voor wie alleen in de ESP-editor werkt.",
+      "integration": "Geen koppeling nodig: je exporteert HTML. Ook te automatiseren via Node.js of de command line.",
+      "gdpr": "Laag risico: er gaat geen klantdata in. Je kunt het lokaal draaien.",
+      "maturity": "Volwassen. Versie 5.4.1 is van september 2026; versie 6 is nog een vroege testversie.",
+      "price": "Gratis en open source (MIT-licentie).",
+      "impact": "Minder code per template. De winst is het grootst bij klanten met veel varianten; geen cijfers beschikbaar."
+     },
+     "sources": [
+      {
+       "label": "MJML: documentatie op GitHub",
+       "url": "https://github.com/mjmlio/mjml"
+      },
+      {
+       "label": "MJML: versies op npm",
+       "url": "https://www.npmjs.com/package/mjml"
+      },
+      {
+       "label": "MJML: online editor",
+       "url": "https://mjml.io/try-it-live"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Test je welkomstmail met een leeg profiel",
+     "body": "Maak in één klantaccount drie testprofielen: zonder voornaam, met een lege voornaam en met alleen een spatie. Bekijk de eerste welkomstmail als elk van die drie. Zie je 'Hoi ,' of 'None', los het dan op en controleer daarna de andere flows met dezelfde code."
+    }
+   ],
+   "quiet": [
+    "Bloomreach, Spotler, Copernica en Deployteq: geen nieuwe releases gevonden sinds gisteren. Over een mogelijk datalek bij Deployteq vonden we ook geen nieuwe uitkomst.",
+    "Claude, ChatGPT, Gemini, Copilot en Perplexity: geen nieuwe functies gevonden sinds gisteren die je CRM-werk raken.",
+    "Gmail, Yahoo en Microsoft: geen nieuwe afzendereisen gevonden.",
+    "De pagina's van Klaviyo, Mailchimp en Bloomreach konden we niet rechtstreeks openen; die onderdelen steunen op zoekresultaten. Controleer prijzen en beschikbaarheid vóór je ze met een klant deelt."
+   ]
+  }
+ },
+ {
   "id": "2026-12-29",
   "data": {
    "date": "2026-12-29",
