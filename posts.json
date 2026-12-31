@@ -1,5 +1,114 @@
 [
  {
+  "id": "2026-12-31",
+  "data": {
+   "date": "2026-12-31",
+   "week": 53,
+   "kind": "day",
+   "title": "Claude Desktop verzamelde ongemeld apparaatgegevens: update de app",
+   "tldr": "Anthropic stopte een verborgen fraudetest in Claude Desktop die apparaatgegevens verzamelde bij een deel van de persoonlijke accounts. Werk de app bij en check wie er met een privéaccount werkt. Verder: laat ChatGPT uitrekenen waar je flows botsen.",
+   "items": [
+    {
+     "section": "trend",
+     "title": "Claude Desktop: verborgen apparaatcheck is gestopt",
+     "tags": [
+      "Claude",
+      "Anthropic",
+      "Privacy"
+     ],
+     "body": "Onderzoekers vonden in Claude Desktop een module, Umber Finch, die apparaatgegevens kon verzamelen zonder dat gebruikers dat wisten. Anthropic bevestigt een fraudetest van 15 tot en met 27 december, bij minder dan 10% van de Free-, Pro-, Max- en Ultra-accounts in de app. Team, Enterprise en de API vielen erbuiten. Een privéaccount op een werklaptop kan wel hebben meegedaan.\n\nVerzameld zijn onder meer gehashte apparaat-ID's, hardware, beveiligingsinstellingen en netwerktype. Chats, documenten en toetsaanslagen zijn volgens Anthropic niet gelezen. Het bedrijf erkent dat de code meer kon dan de test nodig had. De test staat uit en de data wordt gewist, behalve waar de wet bewaren verplicht.\n\nWat je doet: werk bij naar versie 20.3155.2 of hoger op het standaardkanaal. Beheert IT je updates, vraag het daar. Het bestand Umber Finch op je computer bewijst niet dat er data is verzameld.\n\nVoor klanten: er is geen aanwijzing dat klantdata is geraakt. Wel een goede aanleiding om vast te leggen dat klantwerk alleen via een zakelijk account loopt, bij elke AI-tool. We vonden geen aangekondigd onderzoek van een privacytoezichthouder.",
+     "sources": [
+      {
+       "label": "Anthropic: uitleg over de fraudetest",
+       "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+      },
+      {
+       "label": "BleepingComputer: scanner verwijderd",
+       "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+      },
+      {
+       "label": "CNBC: Anthropic stopt test",
+       "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Laat ChatGPT uitrekenen waar je flows botsen",
+     "tags": [
+      "ChatGPT",
+      "Flowaudit",
+      "Verzenddruk"
+     ],
+     "evergreen": true,
+     "body": "Elke flow lijkt los bekeken redelijk. Samen kunnen ze een nieuwe klant in een week acht mails sturen. Dat zie je niet in je ESP-overzicht, wel als je één klantreis op een tijdlijn zet.\n\nGeef ChatGPT je flows als tabel en laat het de tijdlijn met Python berekenen, niet uit het hoofd schatten. Begin met het voorbeeld hieronder. Dat hebben we zelf nagerekend: 10 berichten in totaal, 8 in de eerste 7 dagen en 3 paren met minder dan 16 uur ertussen. Komt ChatGPT daar ook op uit, vervang de tabel dan door je eigen flows.\n\nLos botsingen op met een uitsluiting of een langere wachttijd. Leun niet alleen op een verzendlimiet. Smart Sending in Klaviyo slaat bijvoorbeeld standaard mails over binnen 16 uur na de vorige, en stuurt die later niet alsnog. Zo kan juist je belangrijkste mail wegvallen.\n\nAVG: je hebt geen klantdata nodig, alleen flownamen en wachttijden. Je kunt de tabel gewoon in de chat plakken. Voor data-analyse gelden op het gratis pakket strengere limieten.",
+     "prompt": "Bereken met Python de verzenddruk voor één nieuwe klant. Schat niets.\n\nKlantreis (dag 0 = inschrijving om 10:00):\n- Dag 0, 10:00: schrijft zich in\n- Dag 2, 11:00: verlaat een winkelwagen\n- Dag 4, 10:00: doet een aankoop\n\nBerichten:\nFlow | Start bij | Wachttijden na de start\nWelkom | inschrijving | 0 uur, 48 uur, 96 uur\nVerlaten winkelwagen | verlaten winkelwagen | 1 uur, 24 uur\nNa aankoop | aankoop | 2 uur, 120 uur\nNieuwsbrief | vast moment | dag 1, dag 4 en dag 8 om 10:00\n\nAannames: alle wachttijden tellen vanaf de start van de flow. Er zijn geen uitsluitingen en geen verzendlimiet.\n\nGeef:\n1. Een tijdlijn: dag en tijd | flow | berichtnummer | uren sinds het vorige bericht.\n2. Het totaal, en het aantal in de eerste 7 dagen (168 uur).\n3. Alle opeenvolgende berichten met minder dan 16 uur ertussen.\n4. Per botsing één voorstel: uitsluiten, uitstellen of samenvoegen. Noem welk bericht voorrang krijgt en waarom. Servicemails gaan altijd voor.\n5. Dezelfde berekening opnieuw, met jouw voorstellen verwerkt.\n\nOntbreekt er informatie, vraag het dan. Vul zelf geen wachttijden in.",
+     "sources": [
+      {
+       "label": "OpenAI: data analyseren met ChatGPT",
+       "url": "https://openai.com/academy/data-analysis/"
+      },
+      {
+       "label": "OpenAI: limieten van het gratis pakket",
+       "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      },
+      {
+       "label": "Klaviyo Help: Smart Sending",
+       "url": "https://help.klaviyo.com/hc/en-us/articles/115002779311-Smart-Sending-in-Klaviyo"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: Trustpilot, en wat je erheen stuurt",
+     "tags": [
+      "Trustpilot",
+      "Reviews"
+     ],
+     "evergreen": true,
+     "body": "Trustpilot verzamelt winkelreviews en stuurt de uitnodigingen. Je zet het naast je ESP, niet in plaats ervan. Handig voor webshops die ook buiten Nederland verkopen. Voor een puur Nederlandse shop is Kiyoh een logische vergelijking.\n\nLet op bij de automatische uitnodiging via BCC. Je zet dan een Trustpilot-adres in de BCC van je orderbevestiging. Daarmee gaat alles in die mail mee, dus ook adres en bestelde producten. Voor een uitnodiging zijn naam, e-mailadres en ordernummer genoeg. Kies dus liever een koppeling die alleen die velden stuurt.\n\nTwee regels die vaak botsen met CRM-ideeën: je mag niet alleen tevreden klanten uitnodigen, en je mag geen korting of punten geven voor een review. Een flow die eerst om een cijfer vraagt en alleen hoge scores doorstuurt, is dus niet toegestaan.",
+     "verdict": {
+      "relevance": "Middel. Vooral voor webshops die internationaal verkopen.",
+      "integration": "Klaviyo-koppeling toont reviews in je mails; volgens de helppagina vanaf Plus. Voor de andere klantplatforms hebben we geen koppeling gecontroleerd.",
+      "gdpr": "Trustpilot is verwerker voor uitnodigingen en zegt data in de EU te hosten. BCC-mails worden 30 dagen bewaard.",
+      "maturity": "Volwassen en internationaal bekend.",
+      "price": "Gratis tot 50 uitnodigingen per maand. Plus vanaf $319 en Premium vanaf $799 per domein per maand, per jaar betaald (Amerikaanse prijzen). Vraag de Nederlandse prijs op.",
+      "impact": "Hangt af van je ordervolume: met 50 uitnodigingen per maand zit een groeiende shop snel aan de grens."
+     },
+     "sources": [
+      {
+       "label": "Trustpilot: prijzen",
+       "url": "https://business.trustpilot.com/pricing"
+      },
+      {
+       "label": "Trustpilot: Klaviyo-koppeling",
+       "url": "https://help.trustpilot.com/s/article/Trustpilots-Klaviyo-integration?language=en_US"
+      },
+      {
+       "label": "Trustpilot: regels voor bedrijven",
+       "url": "https://help.trustpilot.com/s/article/Quick-guide-to-Trustpilot-s-Guidelines-for-Businesses?language=en_US"
+      },
+      {
+       "label": "Trustpilot: verwerkersovereenkomst",
+       "url": "https://uk.corporate.trustpilot.com/legal/for-businesses/data-processing-agreement/oct-2026"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Zet één klantreis op een tijdlijn",
+     "body": "Neem één klant en vul de tabel uit de prompt met de echte wachttijden van welkom, verlaten winkelwagen, na aankoop en de vaste nieuwsbrief. Komen er meer dan vijf berichten in de eerste week uit, voeg dan één uitsluiting toe. Vergelijk na vier weken de afmeldingen en de omzet per ontvanger met de vier weken ervoor. Vijf is onze vuistregel, geen norm; houd rekening met de januaridip."
+    }
+   ],
+   "quiet": [
+    "Klaviyo, Bloomreach, Spotler, Copernica en Deployteq: geen nieuwe releases gevonden sinds gisteren. Ook geen nieuwe uitkomst over een mogelijk datalek bij Deployteq.",
+    "ChatGPT, Gemini, Copilot en Perplexity: geen nieuwe functies gevonden sinds gisteren die je CRM-werk raken.",
+    "Gmail, Yahoo en Microsoft: geen nieuwe afzendereisen gevonden. Yotpo-lek: geen nieuwe feiten.",
+    "De uitleg van Anthropic hebben we rechtstreeks gelezen. De andere bronnen konden we niet openen; die onderdelen steunen op zoekresultaten. Controleer prijzen vóór je ze met een klant deelt."
+   ]
+  }
+ },
+ {
   "id": "2026-12-30",
   "data": {
    "date": "2026-12-30",
