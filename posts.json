@@ -1,5 +1,118 @@
 [
  {
+  "id": "2027-01-01",
+  "data": {
+   "date": "2027-01-01",
+   "week": 53,
+   "kind": "day",
+   "title": "Nieuwe PostNL-tarieven: check de verzendbelofte in je flows",
+   "tldr": "Gelukkig nieuwjaar. Er zijn geen nieuwe releases, maar PostNL rekent vanaf vandaag nieuwe tarieven. Past een webshop de verzendkosten aan, dan kloppen de bedragen in je lopende flows niet meer: laat Perplexity ze vergelijken met de site.",
+   "items": [
+    {
+     "section": "trend",
+     "title": "PostNL: nieuwe tarieven vanaf vandaag",
+     "tags": [
+      "PostNL",
+      "Verzendkosten"
+     ],
+     "body": "Online gefrankeerd kost een pakket tot 10 kg naar een huisadres nu € 7,65 (was € 7,45). Naar een PostNL-punt is het € 7,15 (was € 6,95). Een Brievenbuspakje+ gaat van € 4,55 naar € 4,60. Dit zijn de tarieven voor losse zendingen. Webshops met een contract hebben eigen prijzen; die staan hier los van.\n\nVerwar dit niet met de bijna 13% uit het nieuws. Dat is de ruimte die toezichthouder ACM geeft voor de wettelijke postdienst, niet de stijging voor webshop-pakketten. Nieuwe tarieven voor 2027 van DHL en DPD vonden we niet.\n\nVoor klanten: de stijging is klein, dus niet elke webshop past zijn prijzen aan. Gebeurt dat wel, dan moet het ook in je mails. Verzendkosten en de grens voor gratis verzending staan vaak als vaste tekst in de welkomstmail, de winkelwagenmail en de footer. Vraag je klant of de bedragen wijzigen, en per wanneer.",
+     "sources": [
+      {
+       "label": "PostNL: tarievenboekje januari 2027 (pdf)",
+       "url": "https://www.postnl.nl/api/assets/blt43aa441bfc1e29f2/bltbbf1c4a1222d298d/tarievenboekje-januari-2027.pdf"
+      },
+      {
+       "label": "Gouwers: tarieven 2026 en 2027 vergeleken",
+       "url": "https://gouwers.nl/verzendtarieven-2027/"
+      },
+      {
+       "label": "Nieuws.nl: de 13% van de ACM",
+       "url": "https://nieuws.nl/economie/postnl-mag-tarieven-volgend-jaar-opnieuw-stevig-verhogen"
+      }
+     ]
+    },
+    {
+     "section": "technique",
+     "title": "Laat Perplexity je mailbeloftes naast de site leggen",
+     "tags": [
+      "Perplexity",
+      "Copy-QA"
+     ],
+     "evergreen": true,
+     "body": "Flows draaien maanden door, terwijl de site verandert. Perplexity zoekt op het web en toont zijn bronnen. Daardoor is het geschikt om beloftes uit je mails te vergelijken met de klantenservicepagina's van de webshop.\n\nZet eerst alle feitelijke beloftes uit je flows in een lijst: verzendkosten, levertijd, retourtermijn, openingstijden, korting. Plak die in de prompt hieronder. Met site: vóór het domein stuur je de zoekopdracht naar één website. Dat is een hulpmiddel, geen garantie.\n\nOpen daarom elke bron zelf voordat je een mail aanpast. Perplexity kan een oude versie van de pagina gebruiken. 'Niet gevonden' betekent ook niet dat de belofte onjuist is. Bedragen die pas in de checkout verschijnen, controleer je met een testbestelling.\n\nAVG: plak alleen mailtekst, geen klantgegevens of persoonlijke kortingscodes. Bij Free, Pro en Max staat het gebruik van je data voor modelverbetering standaard aan. Je zet dat uit in de instellingen. Je kunt het gratis proberen, met een limiet op uitgebreide zoekopdrachten.",
+     "prompt": "Controleer of de beloftes uit onze e-mails kloppen met de website.\n\nZoek alleen op: site:voorbeeldshop.nl\nGebruik geen andere websites, ook niet als je daar wel een antwoord vindt.\n\nBeloftes (nummer | mail | tekst):\n1 | Welkom 1 | Gratis verzending vanaf € 50\n2 | Winkelwagen 2 | Verzendkosten € 4,95\n3 | Winkelwagen 2 | Voor 22.00 uur besteld, morgen in huis\n4 | Na aankoop 1 | 30 dagen bedenktijd\n5 | Footer | Klantenservice bereikbaar tot 21.00 uur\n\nGeef een tabel met deze kolommen:\nNummer | Belofte in de mail | Letterlijke tekst op de site | Link naar die pagina | Oordeel\n\nKies als oordeel uit:\n- Klopt: de site zegt hetzelfde.\n- Wijkt af: de site noemt iets anders.\n- Onvolledig: de site noemt een voorwaarde die in de mail ontbreekt, zoals alleen Nederland of niet op zondag.\n- Niet gevonden: geen pagina die dit noemt.\n- Tegenstrijdig: twee pagina's op de site spreken elkaar tegen. Geef beide links.\n\nRegels:\n- Citeer letterlijk. Geen citaat betekent: Niet gevonden.\n- Raad niet en reken niets om.\n- Zet Wijkt af en Tegenstrijdig bovenaan.\n- Schrijf nog geen nieuwe mailtekst.",
+     "sources": [
+      {
+       "label": "Fast Company: Perplexity-tips, waaronder site:",
+       "url": "https://www.fastcompany.com/91575886/perplexity-tips-2"
+      },
+      {
+       "label": "Perplexity: gebruik van je data",
+       "url": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+      },
+      {
+       "label": "Perplexity: abonnementen",
+       "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you"
+      }
+     ]
+    },
+    {
+     "section": "tools",
+     "title": "Tool in de spotlight: ActiveCampaign voor webshop plus sales",
+     "tags": [
+      "ActiveCampaign",
+      "ESP",
+      "CRM"
+     ],
+     "evergreen": true,
+     "body": "ActiveCampaign combineert e-mailautomatisering met een ingebouwd CRM. Dat is interessant voor een webshop die ook offertes of zakelijke klanten heeft. Je kunt dan de mails en de opvolging door sales in één systeem zetten.\n\nVoor een gewone consumentenwebshop die al goed draait op Klaviyo, Bloomreach of Spotler zien we geen reden om over te stappen.\n\nLet op het instappakket. In Starter mag een automatisering maximaal vijf acties hebben. Een welkomstflow met drie mails en twee wachttijden zit dan al vol. Reken dus met Plus of hoger.",
+     "verdict": {
+      "relevance": "Middel. Vooral voor webshops met een zakelijke tak of een salesteam.",
+      "integration": "Koppelt met Shopify en WooCommerce. Er is een MCP-server, waarmee je het vanuit Claude of ChatGPT bedient.",
+      "gdpr": "Er is een EU-datacenter voor accounts die daarvoor in aanmerking komen. Gegevens uit de chatfunctie Conversations blijven volgens de helppagina in de VS. Laat de datalocatie schriftelijk bevestigen.",
+      "maturity": "Volwassen platform.",
+      "price": "Bij 1.000 contacten en jaarbetaling: Starter $15, Plus $49, Pro $79 en Enterprise $145 per maand. Betalen in euro's kan; de europrijzen hebben we niet gevonden.",
+      "impact": "Winst zit in minder overtypen tussen mailtool en CRM. Zonder salesproces is die winst klein."
+     },
+     "sources": [
+      {
+       "label": "ActiveCampaign: prijzen",
+       "url": "https://www.activecampaign.com/pricing"
+      },
+      {
+       "label": "ActiveCampaign: limiet op acties",
+       "url": "https://help.activecampaign.com/hc/en-us/articles/218251828-Automation-actions-explained"
+      },
+      {
+       "label": "ActiveCampaign: beleid regionale datacenters",
+       "url": "https://www.activecampaign.com/legal/mrdc-policy"
+      },
+      {
+       "label": "ActiveCampaign: dataverhuizing en Conversations",
+       "url": "https://help.activecampaign.com/hc/en-us/articles/13962589793180-How-to-prepare-for-your-account-s-regional-data-migration"
+      },
+      {
+       "label": "ActiveCampaign: MCP-server",
+       "url": "https://help.activecampaign.com/hc/en-us/articles/22566179229596-Get-started-with-the-ActiveCampaign-MCP-Server"
+      }
+     ]
+    },
+    {
+     "section": "action",
+     "title": "Haal verzendbedragen uit je losse mails",
+     "body": "Zoek bij één klant in alle actieve flows op '€', 'gratis verzending' en 'morgen in huis'. Noteer per mail wat er staat en vergelijk het met de site. Zet het bedrag daarna op één centrale plek, zoals een herbruikbaar contentblok, als je platform dat heeft. Bij de volgende wijziging pas je dan één blok aan in plaats van tien mails."
+    }
+   ],
+   "quiet": [
+    "Klaviyo, Bloomreach, Spotler, Copernica en Deployteq: geen nieuwe releases gevonden sinds gisteren.",
+    "Claude, ChatGPT, Gemini, Copilot en Perplexity: geen nieuwe functies gevonden sinds gisteren die je CRM-werk raken.",
+    "WhatsApp: volgens externe prijslijsten blijft het marketingtarief voor Nederland dit kwartaal gelijk. Bij Meta zelf konden we dat niet controleren.",
+    "Gmail, Yahoo en Microsoft: geen nieuwe afzendereisen gevonden.",
+    "De bronpagina's in deze editie konden we niet rechtstreeks openen; de editie steunt op zoekresultaten. Controleer prijzen vóór je ze met een klant deelt."
+   ]
+  }
+ },
+ {
   "id": "2026-12-31",
   "data": {
    "date": "2026-12-31",
